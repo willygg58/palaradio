@@ -229,6 +229,7 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
 /* Contadores: si un dato está vacío, no se cuenta ni se muestra nada. */
 const REPO = 'willygg58/palaradio'; // repositorio público con los instaladores en Releases
 const GOATCOUNTER = 'palaradio'; // código de la cuenta: lo que va delante de .goatcounter.com
+const VISITAS_DESDE = '2026-12-19'; // no se muestran las anteriores, que eran pruebas
 const MINIMO = 1;       // cada número se muestra a partir de esta cantidad
 
 (async () => {
@@ -254,7 +255,7 @@ const MINIMO = 1;       // cada número se muestra a partir de esta cantidad
     s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
     document.body.append(s);
-    return Number(String((await json(`https://${GOATCOUNTER}.goatcounter.com/counter/TOTAL.json`)).count).replace(/\D/g, ''));
+    return Number(String((await json(`https://${GOATCOUNTER}.goatcounter.com/counter/TOTAL.json?start=${VISITAS_DESDE}`)).count).replace(/\D/g, ''));
   };
 
   // Uno puede fallar sin que se pierda el otro
