@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial de PalaRadio</title>
+<meta name="claude:search" content="Tutorial paso a paso de PalaRadio, programa de reproducción para radio. Empieza con un mapa de la ventana y sigue con prácticas: primer tema al aire, playlist automática, cuñas, CUE, grabador, ajustes, atajos y solución de problemas. Manual de uso, guía del operador.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f13);--ink:light-dark(#14181f,#f1f3f6);--sub:light-dark(#4a5361,#b9c0cb);--line:light-dark(#d5dae1,#2f3642);--teal:light-dark(#0b7d70,#2dd4bf);--mist:light-dark(#e6f6f3,#123b37);--warn:light-dark(#fff3d1,#3a2e0c);--key:light-dark(#f1f3f6,#1d222b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Siempre oscuro, como el programa, sin depender del tema de Windows o del navegador. En papel, claro */
+@media print{:root[data-theme]{color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Arial,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header{background:#14171d;color:#f5f6f8}
+header>*,section>*,footer>*{max-width:1080px;margin-inline:auto}
+section{border-top:1px solid var(--line)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin-block:0 12px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin-block:0 10px}
+h3{font-size:20px;margin-block:30px 6px}
+p,ol,ul{margin-block:8px 14px}
+/* El % del relleno se mide sobre la sección, no sobre la columna de 1080px: sin el min() el texto se estrecha en pantallas anchas */
+section>p,section>ol,section>ul{padding-right:max(0px,calc(min(100%,1080px) - 80ch))}
+li{margin-block:6px}
+ol.pasos>li::marker{font-weight:700;color:var(--teal)}
+a{color:var(--teal)}
+header p{color:#d4d9e1;max-width:70ch;margin-inline:auto;margin-left:max(0px,calc((100% - 1080px)/2))}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:9px 10px;text-decoration:none;font-size:16px;border-radius:6px}
+nav a:hover{background:var(--mist)}
+a:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+kbd{background:var(--key);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:600 14px Arial,sans-serif;white-space:nowrap}
+.par{display:flex;flex-wrap:wrap;gap:0 24px;align-items:end}.par .cap{margin-inline:0}.par .cap:first-child{flex:1 1 380px}
+.nota{background:var(--mist);border-radius:8px;padding:12px 16px;margin-block:16px}
+.ojo{background:var(--warn)}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600}
+figure{margin-block:20px}
+figcaption{font-size:16px;color:var(--sub);margin-top:6px}
+.dib{overflow-x:auto}
+.dib svg{display:block;width:100%;min-width:600px;height:auto;background:#14171d;border-radius:8px}
+.dib text{font-family:Arial,sans-serif;fill:#eceef2;font-size:15px}
+/* mapa de la ventana */
+.mapa{position:relative;margin-top:24px}
+.mapa img,.cap img{display:block;max-width:100%;height:auto;border-radius:6px}
+.mapa a{position:absolute;border:2px solid transparent;border-radius:6px;display:grid;place-items:center;text-decoration:none}
+.mapa b{background:#0b7d70;color:#fff;border-radius:5px;padding:2px 9px;font-size:14px;line-height:1.35;text-align:center}
+.mapa a:hover,.mapa a:focus-visible{border-color:#2dd4bf;background:#2dd4bf2e}
+.pie{font-size:16px}
+@media(max-width:600px){body{font-size:16px}.mapa b{font-size:11px;padding:1px 4px}table{font-size:14px}}
+@media print{:root{color-scheme:light}nav{display:none}body{font-size:11pt}section{padding:14px 0}header{background:none;color:#000;padding:0}header p{color:#000}h2,h3{break-after:avoid}figure,.nota,tr{break-inside:avoid}.mapa b{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header id="inicio">
+  <h1>Tutorial de PalaRadio</h1>
+  <p>Aprende a usar PalaRadio haciendo, desde tu primer tema hasta una hora de radio automática. Esta es la ventana del programa: haz clic en una parte para ir a su explicación.</p>
+  <div class="mapa"><img src="capturas/ventana.jpg" width="1505" height="812" alt="Ventana principal de PalaRadio con audios de muestra">
+    <a href="#ventana" style="left:0%;top:0%;width:100%;height:3.6%;padding-right:50%"><b>Barra superior</b></a>
+    <a href="#manuales" style="left:0.3%;top:4%;width:24.4%;height:47.5%"><b>Repro 1 y 2</b></a>
+    <a href="#auto" style="left:25%;top:4%;width:50%;height:47.5%"><b>Repro 5</b></a>
+    <a href="#manuales" style="left:75.4%;top:4%;width:24.3%;height:47.5%"><b>Repro 3 y 4</b></a>
+    <a href="#archivos" style="left:0.3%;top:52%;width:34.8%;height:47.3%"><b>Explorador, Buscador, Grabador y Ajustes</b></a>
+    <a href="#cunas" style="left:35.5%;top:52%;width:11.4%;height:47.3%"><b>Cuñas</b></a>
+    <a href="#listas" style="left:47.2%;top:52%;width:52.4%;height:47.3%"><b>Listas</b></a>
+  </div>
+  <p class="pie">Arriba a la izquierda, el Repro 1 está sonando: su marco y su número se ponen rojos.</p>
+</header>
+
+<nav aria-label="Secciones">
+  <a href="#preparar">Preparar</a><a href="#primero">Primer tema</a><a href="#ventana">Ventana</a><a href="#archivos">Archivos</a><a href="#listas">Listas</a><a href="#manuales">Repro 1 al 4</a><a href="#cue">CUE</a><a href="#auto">Repro 5</a><a href="#cunas">Cuñas</a><a href="#grabador">Grabador</a><a href="#guardar">Guardar</a><a href="#ajustes">Ajustes</a><a href="#practica">Práctica</a><a href="#problemas">Problemas</a><a href="#atajos">Atajos</a>
+</nav>
+
+<section id="preparar">
+  <h2>Antes de empezar: elige por dónde suena cada cosa</h2>
+  <p>PalaRadio puede mandar cada reproductor a una tarjeta de sonido distinta. Esto se hace una vez y queda guardado en el equipo.</p>
+  <ol class="pasos">
+    <li>Conecta tus tarjetas de sonido y abre PalaRadio.</li>
+    <li>Abajo a la izquierda, entra en la pestaña <b>Ajustes</b> y pulsa <b>Salidas</b>.</li>
+    <li>En <b>A la Izquierda</b> elige el dispositivo de Repro-1 y Repro-2; en <b>A la Derecha</b>, el de Repro-3 y Repro-4; en <b>Al Centro</b>, el de Repro-5.</li>
+    <li>En <b>Monitor (CUE)</b> elige la salida de tus audífonos. Por ahí se escuchan el editor de CUE y el Grabador.</li>
+    <li>Pulsa <b>Guardar</b>.</li>
+  </ol>
+  <figure class="cap"><img src="capturas/salidas.jpg" width="665" height="487" alt="Ajustes, Salidas"><figcaption>Ajustes → Salidas. Los nombres de las tarjetas serán los de tu equipo.</figcaption></figure>
+  <p>Si un reproductor sale en gris, tiene un tema cargado: libéralo con la papelera y podrás cambiar su salida.</p>
+  <p>Debajo de los botones de cada reproductor manual se lee el nombre de la tarjeta que usa. Úsalo para comprobarlo antes de salir al aire.</p>
+  <div class="nota"><b>¿Tienes una sola tarjeta?</b> Elige la misma en todo. Funcionará, pero la preescucha saldrá mezclada con el aire: no uses el editor de CUE ni el Grabador mientras transmites.</div>
+  <div class="nota ojo"><b>Cuidado con «Reiniciar» en Salidas.</b> Vuelve a detectar las tarjetas y para eso detiene y descarga todos los reproductores. No lo pulses al aire.</div>
+  <p>PalaRadio abre audios MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 y 3GP.</p>
+</section>
+
+<section id="primero">
+  <h2>Tu primer tema al aire en cinco pasos</h2>
+  <ol class="pasos">
+    <li>En <b>Listas</b> (abajo a la derecha) pulsa <b>Música</b>.</li>
+    <li>Pulsa el botón <b>+</b>, busca una carpeta de tu equipo y elige uno o varios audios.</li>
+    <li>Haz <b>doble clic</b> en un tema. Se carga en el primer reproductor libre: primero el 1, luego el 2, el 3 y el 4.</li>
+    <li>Pulsa el botón <b>Play</b> de ese reproductor, o la tecla <kbd>Q</kbd> si es el 1. Ya está sonando.</li>
+    <li>Para terminar pulsa <b>Stop</b> o <kbd>W</kbd>. El tema no se corta en seco: baja poco a poco durante los segundos de FadeOut.</li>
+  </ol>
+  <p>Si prefieres escoger tú el reproductor, arrastra el tema con el ratón y suéltalo encima.</p>
+  <div class="nota"><b>Si las teclas no responden,</b> es probable que el cursor esté dentro de un cuadro de búsqueda. Haz clic fuera de él y prueba otra vez.</div>
+</section>
+
+<section id="ventana">
+  <h2>La ventana y sus espacios de trabajo</h2>
+  <p>El botón <b>Menú</b> reúne Espacio de trabajo, Estadísticas, Ayuda (<kbd>F1</kbd>), Tutorial (esta página), Acerca de, Minimizar, Reiniciar y Salir (<kbd>Alt+F4</kbd>). El espacio de trabajo muestra solo lo que necesitas:</p>
+  <figure class="cap"><img src="capturas/menu.jpg" width="633" height="356" alt="Menú abierto en Espacio de trabajo"><figcaption>Menú → Espacio de trabajo. La marca señala lo que está activo.</figcaption></figure>
+
+  <div class="tabla"><table>
+    <tr><th>Espacio</th><th>Cuándo conviene</th></tr>
+    <tr><td>Completo (Repro 1 al 5)</td><td>Programa en vivo con todo a la vista.</td></tr>
+    <tr><td>Solo Repro 1, 2, 3 y 4</td><td>Operación manual, sin playlist automática.</td></tr>
+    <tr><td>Solo Repro 1, 2 y 5</td><td>Playlist automática con dos reproductores de apoyo.</td></tr>
+    <tr><td>Solo Repro 5</td><td>Radio automática. El doble clic en una lista agrega el tema al final del Repro 5.</td></tr>
+    <tr><td>Mostrar Cuñas</td><td>Muestra u oculta los nueve botones en cualquiera de los anteriores.</td></tr>
+  </table></div>
+  <p>PalaRadio recuerda el espacio elegido. Si ocultas un reproductor que está sonando te avisa; si aceptas, seguirá sonando sin verse. Con las cuñas ocultas, las teclas <kbd>1</kbd> a <kbd>9</kbd> no disparan nada.</p>
+  <h3>Estadísticas</h3>
+  <p><b>Menú → Estadísticas</b> muestra los temas más reproducidos por semana, mes, año o entre dos fechas. Pulsa <b>Generar</b> y, si lo necesitas, <b>Exportar</b> a Excel (CSV) o texto. Solo cuentan los temas de <b>Música</b> y <b>Otros</b> de más de 2 minutos que sonaron más del 85 %.</p>
+</section>
+
+<section id="archivos">
+  <h2>Encontrar tus audios</h2>
+  <h3>Con el Explorador</h3>
+  <ol class="pasos">
+    <li>En la pestaña <b>Explorador</b> abre una carpeta en el árbol de la izquierda. Sus audios salen a la derecha.</li>
+    <li>Escribe en el cuadro de búsqueda para ver solo los que coinciden.</li>
+    <li>Para escuchar un archivo antes de usarlo, selecciónalo y pulsa la <b>bocina</b>, a la derecha del cuadro de búsqueda. Suena por la salida del Monitor (CUE). Mientras suena, el cuadro de búsqueda muestra por dónde va el archivo (haz clic o arrastra en la barra para moverte) y la bocina lleva una X: púlsala para parar y volver a buscar.</li>
+    <li>Arrastra un archivo a una lista, un reproductor o una cuña. También puedes arrastrar una carpeta entera a una lista: se agregan todos sus audios, incluidos los de las subcarpetas.</li>
+  </ol>
+  <p>Para que se abra siempre en tu carpeta de música, elígela en <b>Ajustes → General → Carpeta de inicio del explorador</b> y luego guarda tu perfil.</p>
+  <h3>Con el Buscador</h3>
+  <p>Sirve para encontrar un tema sin saber en qué carpeta está. Primero hay que decirle dónde buscar:</p>
+  <ol class="pasos">
+    <li>En la pestaña <b>Buscador</b> pulsa <b>CATALOGOS</b> y agrega tu carpeta de música. Espera a que termine de leerla.</li>
+    <li>Pulsa <b>BUSCADOR</b> y escribe parte del nombre.</li>
+    <li>Arrastra el resultado a donde lo necesites.</li>
+  </ol>
+  <p>Si agregas música a esa carpeta y no aparece, vuelve a CATALOGOS, selecciónala y pulsa el botón <b>Actualizar Carpeta</b>.</p>
+</section>
+
+<section id="listas">
+  <h2>Listas: tu material ordenado por categoría</h2>
+  <p>Hay diez: Otros, Anuncios, Jingles, Menciones, Cortinas, Promo, Música, Efectos, Spot y Noticias. Cada botón muestra la suya.</p>
+  <div class="tabla"><table>
+    <tr><th>Quiero…</th><th>Se hace así</th></tr>
+    <tr><td>Agregar audios</td><td>Botón <b>+</b>, o arrastrar archivos y carpetas.</td></tr>
+    <tr><td>Quitar audios</td><td>Seleccionarlos y pulsar <kbd>Supr</kbd>. Solo salen de la lista; el archivo no se borra.</td></tr>
+    <tr><td>Cambiar el orden</td><td>Arrastrarlos dentro de la lista.</td></tr>
+    <tr><td>Tener un tema en dos listas</td><td>Arrastrarlo sobre el botón de la otra lista. Se agrega allí y también sigue aquí.</td></tr>
+    <tr><td>Pasarlo a otra lista</td><td>Clic derecho → <b>Mover a la lista</b>.</td></tr>
+    <tr><td>Saber cuánto duran varios</td><td>Seleccionarlos y clic derecho → <b>Duracion de la seleccion</b>.</td></tr>
+    <tr><td>Encontrar uno</td><td>Escribir en <b>Buscar en lista</b>, debajo de la lista.</td></tr>
+    <tr><td>Escuchar uno sin ponerlo al aire</td><td>Seleccionarlo y pulsar la <b>bocina</b>, junto al botón <b>+</b>. Suena por la salida del Monitor (CUE). Mientras suena, el cuadro de búsqueda muestra por dónde va: haz clic o arrastra en la barra para moverte. Se para con la misma bocina. Mientras el editor de CUE está abierto, las bocinas quedan deshabilitadas.</td></tr>
+  </table></div>
+  <figure class="cap"><img src="capturas/menu_lista.jpg" width="393" height="202" alt="Menú del clic derecho en una lista"><figcaption>El menú del clic derecho sobre un tema.</figcaption></figure>
+  <p>En la columna <b>Est</b>, el altavoz verde indica que el tema está cargado en un reproductor; el naranja, que está sonando.</p>
+  <h3>La columna Pico %</h3>
+  <p>Indica el punto más fuerte de cada audio; 100 % es el máximo posible. Los que llevan <b>▼</b> están bajos y pueden oírse flojos al lado de los demás. Corrígelos en el <a href="#grabador">Grabador</a> con Normalizar. El límite se cambia en <b>Ajustes → General</b>.</p>
+  <figure class="cap"><img src="capturas/general.jpg" width="648" height="382" alt="Ajustes, General"><figcaption>Ajustes → General: aquí están Auto guardar, la Carpeta de Trabajo y el límite del Pico. La carpeta mostrada es un ejemplo.</figcaption></figure>
+  <h3>Noticias que llegan solas</h3>
+  <p>Si la redacción deja los audios en una carpeta, incluso de red, PalaRadio puede vigilarla:</p>
+  <ol class="pasos">
+    <li>Ve a <b>Ajustes → General → Carpeta de Trabajo</b> y elige la carpeta.</li>
+    <li>Marca <b>Monitorear</b>. Debe aparecer <b>● Vigilando</b>.</li>
+    <li>Desde ahora, cada audio nuevo entra en la lista <b>Noticias</b> y un aviso abajo a la derecha dice su nombre. El aviso se queda hasta que lo cierras con un clic.</li>
+  </ol>
+  <p>Para cambiar de carpeta, desmarca Monitorear primero.</p>
+</section>
+
+<section id="manuales">
+  <h2>Reproductores 1 al 4: salir al aire a mano</h2>
+  <figure class="cap"><img src="capturas/repro.jpg" width="469" height="248" alt="Reproductor 1 sonando"><figcaption>El Repro 1 sonando. A la izquierda, el volumen; a la derecha, el nivel; abajo, la tarjeta por la que sale.</figcaption></figure>
+
+  <div class="tabla"><table>
+    <tr><th>Botón</th><th>Qué hace de verdad</th></tr>
+    <tr><td>Play</td><td>Arranca el tema. <b>Si ya está sonando, lo empieza de nuevo.</b></td></tr>
+    <tr><td>Stop</td><td>Lo detiene bajando el volumen poco a poco.</td></tr>
+    <tr><td>Pausa</td><td>Lo congela. Para seguir, pulsa <b>Pausa</b> otra vez; Play no responde mientras está en pausa.</td></tr>
+    <tr><td>CUE 1 a 5</td><td>Saltan a los puntos que marcaste en el <a href="#cue">editor de CUE</a>.</td></tr>
+    <tr><td>Papelera</td><td>Libera el reproductor para cargar otro tema.</td></tr>
+    <tr><td>Vol</td><td>Volumen de ese reproductor.</td></tr>
+  </table></div>
+  <h3>Trabajar sobre la onda</h3>
+  <figure>
+    <div class="dib"><svg viewBox="0 0 900 230" role="img" aria-label="Onda de un tema con una zona repetida y la línea roja del final">
+      <rect x="330" y="50" width="170" height="130" fill="#123b37"/>
+      <path id="onda" fill="#2dd4bf" d="M40 115 L60 92 80 100 100 72 120 88 140 62 160 82 180 70 200 94 220 66 240 80 260 60 280 84 300 70 320 90 340 64 360 78 380 58 400 80 420 68 440 92 460 70 480 84 500 62 520 86 540 72 560 90 580 64 600 80 620 70 640 88 660 66 680 84 700 76 720 94 740 102 760 110 780 115 760 120 740 128 720 136 700 154 680 146 660 164 640 142 620 160 600 150 580 166 560 140 540 158 520 144 500 168 480 146 460 160 440 138 420 162 400 150 380 172 360 152 340 166 320 140 300 160 280 146 260 170 240 150 220 164 200 136 180 160 160 148 140 168 120 142 100 158 80 130 60 138Z"/>
+      <path d="M40 115H860" stroke="#3e4654"/>
+      <path d="M752 40V190" stroke="#ef4444" stroke-width="4"/>
+      <text x="40" y="215">Clic, detenido: empezar aquí</text>
+      <text x="330" y="36">Arrastrar, sonando: repetir esta zona</text>
+      <text x="636" y="215">Línea roja: aquí termina el tema</text>
+    </svg></div>
+    <figcaption>Dibujo orientativo, no es una captura del programa.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Elegir por dónde empieza:</b> con el tema detenido, haz un clic en la onda. Clic derecho vuelve al comienzo.</li>
+    <li><b>Saltar a otro punto:</b> doble clic mientras suena.</li>
+    <li><b>Repetir un trozo</b> (por ejemplo, la base bajo el locutor): arrastra sobre él mientras suena. Clic derecho quita la repetición y el tema sigue.</li>
+    <li><b>Repetir entre dos CUE:</b> <kbd>Mayús</kbd> + clic entre ellos.</li>
+    <li><b>Terminar antes o después:</b> agarra la línea roja y muévela. Dura hasta que cargues otro tema.</li>
+  </ul>
+  <h3>Vincular dos reproductores</h3>
+  <p>Con <b>Ajustes → Repro → Vincular</b>, el 1 trabaja con el 2 y el 3 con el 4. Cuando un tema llega a su final arranca el que esté cargado en la pareja. También funciona a mano: si das Play a uno, el otro se detiene.</p>
+  <ol class="pasos">
+    <li>Marca <b>Repro 1 y 2</b>.</li>
+    <li>Carga un tema en el 1 y otro en el 2. Da Play al 1.</li>
+    <li>Mientras suena el 2, carga otro en el 1. Así puedes encadenar temas sin huecos.</li>
+  </ol>
+</section>
+
+<section id="cue">
+  <h2>CUE: marcar puntos exactos en un tema</h2>
+  <p>Úsalo para saltarte una introducción, entrar directo al coro o dejar lista una frase de una entrevista. Se oye por la salida Monitor (CUE).</p>
+  <ol class="pasos">
+    <li>En una lista, clic derecho en el tema → <b>Cue</b>.</li>
+    <li>Pulsa <kbd>Espacio</kbd> para escuchar.</li>
+    <li>En el momento justo pulsa una tecla del <kbd>1</kbd> al <kbd>5</kbd>. Si ese CUE está vacío, queda marcado; si ya tenía un punto, salta a él.</li>
+    <li>Para volver a marcar uno usado: <kbd>Mayús</kbd> + su número. Para afinarlo, arrastra la marca en la onda; con <b>Zoom</b> es más fácil.</li>
+    <li>Si el tema debe empezar o acabar en un CUE, pulsa <b>INI</b> o <b>FIN</b> y después la tarjeta elegida. Lo que queda fuera se oscurece.</li>
+    <li>Pulsa <b>Guardar</b>.</li>
+  </ol>
+  <figure class="cap"><img src="capturas/cue.jpg" width="1013" height="158" alt="Editor de CUE con tres puntos marcados"><figcaption>Tres CUE marcados. El tema empezará en el 1 (INI) y terminará en el 3 (FIN); lo oscurecido no sonará.</figcaption></figure>
+  <div class="nota ojo"><b>INI y FIN duran hasta cerrar PalaRadio.</b> Los cinco puntos sí se conservan; cuál es el inicio y cuál el final hay que elegirlo otra vez en la próxima sesión.</div>
+  <p>Estos puntos actúan en los Repro 1 al 4.</p>
+</section>
+
+<section id="auto">
+  <h2>Repro 5: la radio que sigue sola</h2>
+  <p>Reproduce su lista de arriba abajo y quita cada tema cuando termina. El primero de la lista es siempre el que suena.</p>
+  <figure class="cap"><img src="capturas/repro5.jpg" width="959" height="480" alt="Repro 5 con cuatro temas"><figcaption>Arriba, la línea de mezcla. En la lista, la mano roja marca un tema Auto-Stop: después de él no hay hora de inicio, porque depende de cuándo pulses Play.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>Arrastra temas, anuncios y jingles desde tus listas hasta la del Repro 5.</li>
+    <li>Ordénalos arrastrándolos. La columna <b>Inicio</b> calcula a qué hora saldrá cada uno.</li>
+    <li>Pulsa <b>Play</b>.</li>
+    <li>Para adelantar un tema: clic derecho → <b>Pasar como siguiente</b>. Para saltar ya al próximo, botón <b>Siguiente</b>.</li>
+  </ol>
+  <h3>Decide cómo entra cada tema</h3>
+  <p>Clic derecho → <b>Editar</b>, elige una opción y pulsa <b>Guardar Cambios</b>. Los nombres aparecen escritos así en el programa:</p>
+  <div class="par"><figure class="cap"><img src="capturas/menu_repro5.jpg" width="959" height="237" alt="Menú del clic derecho en el Repro 5"><figcaption>Clic derecho → Editar.</figcaption></figure>
+<figure class="cap"><img src="capturas/editar.jpg" width="282" height="206" alt="Ventana Editar Track"><figcaption>Elige el tipo; la fecha y la hora solo cuentan en Extricto y No Extricto.</figcaption></figure>
+</div>
+  <div class="tabla"><table>
+    <tr><th>Tipo</th><th>Qué pasa al llegar a él</th><th>Ejemplo</th></tr>
+    <tr><td>Auto-Play</td><td>Entra solo después del anterior. Es lo normal.</td><td>Música</td></tr>
+    <tr><td>Auto-Stop</td><td>La lista se detiene antes y espera tu Play.</td><td>El locutor va a hablar</td></tr>
+    <tr><td>Extricto</td><td>A su hora pasa delante de todos y corta lo que esté sonando, aunque falten temas por delante.</td><td>Noticiero de las 12:00</td></tr>
+    <tr><td>No Extricto</td><td>La hora es solo una referencia, en color ámbar. No corta nada, y la lista se detiene antes de él y espera tu Play.</td><td>Bloque hacia las 10:30</td></tr>
+  </table></div>
+  <div class="nota ojo"><b>Para dejar la radio sola</b> revisa que no quede ningún Auto-Stop ni No Extricto: detendrían la lista. Y ten en cuenta que si la lista llega a un tema Extricto antes de su hora, habrá silencio hasta que le toque. Pon música de sobra delante.</div>
+  <p>Dos temas no pueden tener la misma hora Extricto: el segundo queda como Auto-Play.</p>
+  <h3>La línea de mezcla</h3>
+  <figure class="cap"><img src="capturas/mezcla.jpg" width="959" height="118" alt="Línea de mezcla del Repro 5"><figcaption>El tema 1 arriba y el tema 2 abajo. La zona amarilla es donde suenan a la vez; los cuadritos amarillos son los tiradores.</figcaption></figure>
+  <ul>
+    <li>Arrastra el <b>tema 2</b> para elegir cuándo entra.</li>
+    <li>Mueve los <b>tiradores amarillos</b> para hacer más largo o más corto cada fundido.</li>
+    <li>La rueda del ratón acerca y aleja. <b>Doble clic</b> devuelve la mezcla automática.</li>
+  </ul>
+  <p>Solo se puede mezclar si el tema 2 es Auto-Play.</p>
+  <h3>Preparar la siguiente hora sin tocar la que suena</h3>
+  <figure class="cap"><img src="capturas/listas.jpg" width="1005" height="493" alt="Lista Música y Lista Auxiliar"><figcaption>A la izquierda, la lista Música. A la derecha, la Lista Auxiliar con sus tres botones: abrir, guardar y enviar al Repro 5.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>En Listas, pulsa <b>Ver / Ocultar Lista Auxiliar</b>, el botón de las dos flechas que hay junto a Programas.</li>
+    <li>Arma ahí la playlist, con sus Auto-Stop y horarios si hacen falta.</li>
+    <li>Guárdala con <b>Guardar Lista</b> (archivo .fpl) si quieres usarla otro día.</li>
+    <li>Pulsa <b>»</b> para mandarla al final del Repro 5. Si hay temas seleccionados, se envían solo esos.</li>
+  </ol>
+  <p>También puedes cargar una lista guardada directamente: clic derecho en el Repro 5 → <b>Agregar lista guardada…</b> Los horarios que ya pasaron quedan como Auto-Play.</p>
+</section>
+
+<section id="cunas">
+  <h2>Cuñas: efectos al instante</h2>
+  <figure class="cap"><img src="capturas/cunas.jpg" width="170" height="388" alt="Panel de cuñas con dos cargadas"><figcaption>Las cuñas 1 y 2 están cargadas; el resto, vacías.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>Arrastra un audio a una de las nueve filas.</li>
+    <li>Pulsa su botón o su tecla, del <kbd>1</kbd> al <kbd>9</kbd>. Suena en el acto.</li>
+    <li>Púlsalo otra vez para detenerlo. Aquí el corte es inmediato, sin bajar poco a poco.</li>
+  </ol>
+  <ul>
+    <li>Si el reproductor elegido en <b>Salida Repro</b> está sonando, su volumen baja al 70 % mientras dura la cuña y después vuelve solo. El fader no se mueve.</li>
+    <li><b>Tira</b> cambia entre 5 bancos: en total caben 45 cuñas.</li>
+    <li><b>Salida Repro</b> elige por la tarjeta de qué reproductor suenan.</li>
+    <li>La papelera vacía una fila.</li>
+  </ul>
+  <div class="nota ojo"><b>Guárdalas aparte.</b> Las cuñas no van dentro del programa (.pgl). Usa <b>Cuñas → Guardar</b> para crear un archivo .lcu y <b>Cuñas → Abrir</b> para recuperarlo.</div>
+</section>
+
+<section id="grabador">
+  <h2>Grabador: grabar, limpiar y dejar listo</h2>
+  <h3>Grabar una voz</h3>
+  <ol class="pasos">
+    <li>En la pestaña <b>Grabador</b>, abajo a la derecha, elige el micrófono en <b>Entrada</b>.</li>
+    <li>Pulsa <b>Grabar</b> y habla. Si el medidor muestra <b>CLIP</b>, estás saturando: baja el nivel y repite.</li>
+    <li>Pulsa <b>Parar</b>. Escúchalo con <kbd>Espacio</kbd>.</li>
+    <li>Pulsa <b>Guardar</b> y en «Tipo» elige WAV (sin pérdida) o MP3 de 128, 192 o 320 kbps.</li>
+  </ol>
+  <p>Si Grabar está apagado es porque ya hay un audio en el editor: pulsa <b>Cerrar</b> y podrás grabar otro.</p>
+  <div class="nota ojo"><b>La carpeta Grabaciones se vacía al salir de PalaRadio.</b> Ahí va lo que arrastras a una lista sin haberlo guardado. Todo lo que quieras conservar, guárdalo en otra carpeta.</div>
+  <h3>Corregir un audio</h3>
+  <figure class="cap"><img src="capturas/grabador.jpg" width="670" height="491" alt="Grabador con una parte seleccionada"><figcaption>Un tema abierto en el Grabador con 20 segundos seleccionados.</figcaption></figure>
+
+  <p>Abre un archivo con <b>Abrir</b> o arrastra un tema hasta la onda. Arrastra el ratón para seleccionar; la rueda hace zoom y <kbd>Mayús</kbd> + rueda desplaza.</p>
+  <div class="tabla"><table>
+    <tr><th>Quiero…</th><th>Se hace así</th></tr>
+    <tr><td>Quitar una equivocación</td><td>Seleccionarla y <kbd>Supr</kbd>.</td></tr>
+    <tr><td>Quedarme solo con un trozo</td><td>Seleccionarlo y <b>Recortar</b> (<kbd>Ctrl+T</kbd>).</td></tr>
+    <tr><td>Callar un ruido sin mover el resto</td><td>Seleccionarlo y <b>Silencio</b> (<kbd>Ctrl+L</kbd>).</td></tr>
+    <tr><td>Suavizar el principio o el final</td><td>Seleccionarlo y <b>Fade in</b> o <b>Fade out</b>.</td></tr>
+    <tr><td>Subir un audio bajo</td><td><b>Normalizar</b>, sin seleccionar nada para que afecte a todo.</td></tr>
+    <tr><td>Deshacer</td><td><kbd>Ctrl+Z</kbd>; rehacer con <kbd>Ctrl+Y</kbd>.</td></tr>
+  </table></div>
+  <p>Para usarlo enseguida, arrastra el botón <b>Arrastrar a lista</b> hasta una lista o sobre su botón.</p>
+</section>
+
+<section id="guardar">
+  <h2>Qué se guarda y dónde</h2>
+  <p>Son cuatro cosas separadas. Guardar una no guarda las demás.</p>
+  <div class="tabla"><table>
+    <tr><th>Qué</th><th>Qué contiene</th><th>Dónde se guarda</th></tr>
+    <tr><td>Programa (.pgl)</td><td>Las diez listas y la carpeta de trabajo. No lleva el Repro 5 ni las cuñas.</td><td>Listas → Programas</td></tr>
+    <tr><td>Lista (.fpl)</td><td>La Lista Auxiliar, con tipos y horarios.</td><td>Botón Guardar Lista</td></tr>
+    <tr><td>Cuñas (.lcu)</td><td>Los cinco bancos de cuñas.</td><td>Menú Cuñas</td></tr>
+    <tr><td>Perfil (.cpf)</td><td>Fade, vínculos, silencio, tamaño de letra, auto guardar y carpeta del explorador.</td><td>Barra superior → Perfiles</td></tr>
+  </table></div>
+  <h3>Crear tu perfil</h3>
+  <ol class="pasos">
+    <li>Deja los Ajustes a tu gusto.</li>
+    <li>Pulsa <b>Perfiles → Nuevo perfil…</b> y escribe tu nombre.</li>
+    <li>Cuando abras PalaRadio, elige tu perfil en la lista de al lado.</li>
+  </ol>
+  <p>Si cambias algo más adelante, pulsa <b>Guardar perfil</b>; si no, el cambio se pierde al salir. Las salidas de audio y los atajos son del equipo, no del perfil.</p>
+  <div class="nota"><b>El programa es una maqueta.</b> Lo que cambies en las listas durante la emisión no toca el archivo .pgl. Si quieres conservar los cambios, pulsa Programas → Guardar.</div>
+  <div class="nota"><b>Auto guardar viene apagado.</b> Actívalo en Ajustes → General. Si PalaRadio se cierra de golpe, al abrirlo te ofrecerá recuperar las listas, el Repro 5, las cuñas y el Grabador. Si sales normalmente, ese respaldo se borra.</div>
+</section>
+
+<section id="ajustes">
+  <h2>Los ajustes que más cambian el sonido</h2>
+  <div class="tabla"><table>
+    <tr><th>Ajuste</th><th>Para qué sirve</th><th>De fábrica</th></tr>
+    <tr><td>FadeOut (seg)</td><td>Segundos que tarda en apagarse un tema. Va de 1 a 5.</td><td>2</td></tr>
+    <tr><td>Detectar silencio</td><td>Salta el silencio del comienzo y del final de los temas.</td><td>Activo</td></tr>
+    <tr><td>Inicio / Final</td><td>Nivel, en dB, por debajo del cual se considera silencio. Si se come finales suaves, acerca «Final» a −30.</td><td>−35 / −15</td></tr>
+    <tr><td>Vincular</td><td>Encadena 1 con 2 y 3 con 4.</td><td>Apagado</td></tr>
+    <tr><td>Play c/DClick</td><td>El doble clic en una lista carga el tema y lo pone a sonar. Cuidado al aire.</td><td>Apagado</td></tr>
+  </table></div>
+</section>
+
+<section id="practica">
+  <h2>Práctica completa: un programa de una hora</h2>
+  <h3>El día antes</h3>
+  <ol class="pasos">
+    <li>Llena las listas Música, Anuncios, Jingles y Cortinas.</li>
+    <li>Busca los temas con ▼ y normalízalos en el Grabador.</li>
+    <li>Carga las cuñas y guárdalas (.lcu). Guarda el programa (.pgl).</li>
+  </ol>
+  <h3>Quince minutos antes</h3>
+  <ol class="pasos">
+    <li>Abre PalaRadio, elige tu perfil y abre el programa y las cuñas. Al abrir el programa, PalaRadio pregunta si deseas eliminar los temas actuales: <b>Sí</b> empieza limpio, <b>No</b> los suma.</li>
+    <li>Comprueba la salida escrita bajo cada reproductor.</li>
+    <li>Activa Auto guardar si tu perfil no lo tiene.</li>
+    <li>Arma el bloque musical en el Repro 5. Pon en <b>Auto-Stop</b> el tema que va después de cada intervención del locutor.</li>
+    <li>Si hay noticiero, agrégalo como <b>Extricto</b> con su hora.</li>
+  </ol>
+  <h3>Al aire</h3>
+  <ol class="pasos">
+    <li>Play en el Repro 5. Al llegar al Auto-Stop, se detiene solo.</li>
+    <li>Pon una cortina en el Repro 1 y arrastra sobre su onda para repetirla bajo la voz.</li>
+    <li>Dispara los efectos con las teclas <kbd>1</kbd> a <kbd>9</kbd>.</li>
+    <li>Cuando termine la voz: Play en el Repro 5 y Stop en la cortina, que baja sola.</li>
+  </ol>
+</section>
+
+<section id="problemas">
+  <h2>Si algo no va bien</h2>
+  <div class="tabla"><table>
+    <tr><th>Qué ves</th><th>Qué hacer</th></tr>
+    <tr><td>Un reproductor avanza pero no se oye</td><td>Mira qué tarjeta usa, debajo de sus botones, y su Vol. Corrígelo en Ajustes → Salidas.</td></tr>
+    <tr><td>Doble clic y no carga nada</td><td>Los cuatro reproductores están ocupados. Libera uno con la papelera.</td></tr>
+    <tr><td>Play no responde</td><td>Seguramente está en pausa: pulsa Pausa otra vez.</td></tr>
+    <tr><td>El Repro 5 se detuvo</td><td>Mira el primer tema: puede ser Auto-Stop, tener horario o estar en rojo. Pulsa Play o quítalo.</td></tr>
+    <tr><td>Un tema en rojo en el Repro 5</td><td>No se puede leer ahora, casi siempre por la red. PalaRadio lo sigue intentando; si llega a él sin lograrlo, se detiene y decides tú.</td></tr>
+    <tr><td>Se desconectó una tarjeta al aire</td><td>El tema queda detenido en su punto y sigue solo cuando la tarjeta vuelve. Si hay otro reproductor libre con otra tarjeta, PalaRadio te propone pasarlo allí; no lo hace sin tu permiso.</td></tr>
+    <tr><td>Avisa «Falta una salida de audio» al abrir</td><td>No encontró tu tarjeta y usa la de Windows. Conéctala y vuelve a elegirla en Ajustes → Salidas.</td></tr>
+    <tr><td>«PalaRadio ya está abierto»</td><td>Solo se puede abrir una vez. Búscalo en la barra de tareas.</td></tr>
+    <tr><td>«PalaRadio ha caducado»</td><td>Esta es una versión de prueba y tiene una fecha límite de uso. Cuando llega, hace falta instalar una versión nueva.</td></tr>
+  </table></div>
+</section>
+
+<section id="atajos">
+  <h2>Hoja de atajos</h2>
+  <div class="tabla"><table>
+    <tr><th>Reproductor</th><th>Play</th><th>Stop</th><th>Pausa</th></tr>
+    <tr><td>Repro 1</td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td></tr>
+    <tr><td>Repro 2</td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td></tr>
+    <tr><td>Repro 3</td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td></tr>
+    <tr><td>Repro 4</td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td></tr>
+    <tr><td>Repro 5</td><td colspan="3">Sin teclas de fábrica; puedes asignarlas</td></tr>
+  </table></div>
+  <p>Se cambian en <b>Ajustes → Atajos</b>: clic en una tecla y pulsa la nueva. <kbd>Esc</kbd> cancela y <kbd>Retroceso</kbd> la quita.</p>
+  <div class="tabla"><table>
+    <tr><th>Dónde</th><th>Teclas</th></tr>
+    <tr><td>Cuñas</td><td><kbd>1</kbd> a <kbd>9</kbd>, también en el teclado numérico</td></tr>
+    <tr><td>Listas</td><td><kbd>Supr</kbd> quitar</td></tr>
+    <tr><td>Editor de CUE</td><td><kbd>Espacio</kbd> escuchar · <kbd>1</kbd> a <kbd>5</kbd> marcar o ir · <kbd>Mayús</kbd> + número volver a marcar · <kbd>Esc</kbd> cerrar</td></tr>
+    <tr><td>Grabador</td><td><kbd>Espacio</kbd> escuchar · <kbd>Ctrl+X</kbd> <kbd>Ctrl+C</kbd> <kbd>Ctrl+V</kbd> cortar, copiar, pegar · <kbd>Ctrl+A</kbd> todo · <kbd>Ctrl+T</kbd> recortar · <kbd>Ctrl+L</kbd> silencio · <kbd>Ctrl+S</kbd> guardar · <kbd>Ctrl+Z</kbd> <kbd>Ctrl+Y</kbd> deshacer, rehacer</td></tr>
+    <tr><td>Todo el programa</td><td><kbd>F1</kbd> guía rápida · <kbd>Alt+F4</kbd> salir</td></tr>
+  </table></div>
+</section>
+
+<footer><p>Tutorial de PalaRadio 1.0, versión de prueba. Edición gratuita, solo para uso personal y no comercial. Para tenerlo en papel o en PDF, imprime esta página con Ctrl+P.</p></footer>
+</body>
+</html>
