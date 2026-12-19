@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PalaRadio Tutorial</title>
+<meta name="claude:search" content="Step-by-step tutorial for PalaRadio, a playout program for radio. It starts with a map of the window and continues with hands-on practice: first track on air, automatic playlist, carts, CUE, recorder, settings, shortcuts and troubleshooting. User manual, operator guide.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f13);--ink:light-dark(#14181f,#f1f3f6);--sub:light-dark(#4a5361,#b9c0cb);--line:light-dark(#d5dae1,#2f3642);--teal:light-dark(#0b7d70,#2dd4bf);--mist:light-dark(#e6f6f3,#123b37);--warn:light-dark(#fff3d1,#3a2e0c);--key:light-dark(#f1f3f6,#1d222b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Siempre oscuro, como el programa, sin depender del tema de Windows o del navegador. En papel, claro */
+@media print{:root[data-theme]{color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Arial,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header{background:#14171d;color:#f5f6f8}
+header>*,section>*,footer>*{max-width:1080px;margin-inline:auto}
+section{border-top:1px solid var(--line)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin-block:0 12px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin-block:0 10px}
+h3{font-size:20px;margin-block:30px 6px}
+p,ol,ul{margin-block:8px 14px}
+/* El % del relleno se mide sobre la sección, no sobre la columna de 1080px: sin el min() el texto se estrecha en pantallas anchas */
+section>p,section>ol,section>ul{padding-right:max(0px,calc(min(100%,1080px) - 80ch))}
+li{margin-block:6px}
+ol.pasos>li::marker{font-weight:700;color:var(--teal)}
+a{color:var(--teal)}
+header p{color:#d4d9e1;max-width:70ch;margin-inline:auto;margin-left:max(0px,calc((100% - 1080px)/2))}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:9px 10px;text-decoration:none;font-size:16px;border-radius:6px}
+nav a:hover{background:var(--mist)}
+a:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+kbd{background:var(--key);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:600 14px Arial,sans-serif;white-space:nowrap}
+.par{display:flex;flex-wrap:wrap;gap:0 24px;align-items:end}.par .cap{margin-inline:0}.par .cap:first-child{flex:1 1 380px}
+.nota{background:var(--mist);border-radius:8px;padding:12px 16px;margin-block:16px}
+.ojo{background:var(--warn)}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600}
+figure{margin-block:20px}
+figcaption{font-size:16px;color:var(--sub);margin-top:6px}
+.dib{overflow-x:auto}
+.dib svg{display:block;width:100%;min-width:600px;height:auto;background:#14171d;border-radius:8px}
+.dib text{font-family:Arial,sans-serif;fill:#eceef2;font-size:15px}
+/* mapa de la ventana */
+.mapa{position:relative;margin-top:24px}
+.mapa img,.cap img{display:block;max-width:100%;height:auto;border-radius:6px}
+.mapa a{position:absolute;border:2px solid transparent;border-radius:6px;display:grid;place-items:center;text-decoration:none}
+.mapa b{background:#0b7d70;color:#fff;border-radius:5px;padding:2px 9px;font-size:14px;line-height:1.35;text-align:center}
+.mapa a:hover,.mapa a:focus-visible{border-color:#2dd4bf;background:#2dd4bf2e}
+.pie{font-size:16px}
+@media(max-width:600px){body{font-size:16px}.mapa b{font-size:11px;padding:1px 4px}table{font-size:14px}}
+@media print{:root{color-scheme:light}nav{display:none}body{font-size:11pt}section{padding:14px 0}header{background:none;color:#000;padding:0}header p{color:#000}h2,h3{break-after:avoid}figure,.nota,tr{break-inside:avoid}.mapa b{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header id="inicio">
+  <h1>PalaRadio Tutorial</h1>
+  <p>Learn PalaRadio by doing, from your first track to an hour of automated radio. This is the program window: click any part to jump to its explanation.</p>
+  <div class="mapa"><img src="capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio main window with sample audio">
+    <a href="#ventana" style="left:0%;top:0%;width:100%;height:3.6%;padding-right:50%"><b>Top bar</b></a>
+    <a href="#manuales" style="left:0.3%;top:4%;width:24.4%;height:47.5%"><b>Players 1 and 2</b></a>
+    <a href="#auto" style="left:25%;top:4%;width:50%;height:47.5%"><b>Player 5</b></a>
+    <a href="#manuales" style="left:75.4%;top:4%;width:24.3%;height:47.5%"><b>Players 3 and 4</b></a>
+    <a href="#archivos" style="left:0.3%;top:52%;width:34.8%;height:47.3%"><b>Explorer, Search, Recorder and Settings</b></a>
+    <a href="#cunas" style="left:35.5%;top:52%;width:11.4%;height:47.3%"><b>Carts</b></a>
+    <a href="#listas" style="left:47.2%;top:52%;width:52.4%;height:47.3%"><b>Lists</b></a>
+  </div>
+  <p class="pie">At the top left, Player 1 is playing: its frame and its number turn red.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#preparar">Setup</a><a href="#primero">First track</a><a href="#ventana">Window</a><a href="#archivos">Files</a><a href="#listas">Lists</a><a href="#manuales">Players 1–4</a><a href="#cue">CUE</a><a href="#auto">Player 5</a><a href="#cunas">Carts</a><a href="#grabador">Recorder</a><a href="#guardar">Saving</a><a href="#ajustes">Settings</a><a href="#practica">Practice</a><a href="#problemas">Problems</a><a href="#atajos">Shortcuts</a>
+</nav>
+
+<section id="preparar">
+  <h2>Before you start: choose where each thing plays</h2>
+  <p>PalaRadio can send each player to a different sound card. You do this once and it is remembered on this computer.</p>
+  <ol class="pasos">
+    <li>Connect your sound cards and open PalaRadio.</li>
+    <li>At the bottom left, open the <b>Settings</b> tab and click <b>Outputs</b>.</li>
+    <li>Under <b>On the Left</b> choose the device for Players 1 and 2; under <b>On the Right</b>, the one for Players 3 and 4; under <b>In the Center</b>, the one for Player 5.</li>
+    <li>Under <b>Monitor (CUE)</b> choose the output your headphones use. The CUE editor and the Recorder play through it.</li>
+    <li>Click <b>Save</b>.</li>
+  </ol>
+  <figure class="cap"><img src="capturas/en/salidas.jpg" width="667" height="487" alt="Settings, Outputs"><figcaption>Settings → Outputs. The card names will be the ones on your computer.</figcaption></figure>
+  <p>If a player is grayed out, it has a track loaded: clear it with the trash can and you will be able to change its output.</p>
+  <p>Under the buttons of each manual player you can read the name of the card it uses. Check it before you go on air.</p>
+  <div class="nota"><b>Only one sound card?</b> Choose the same one everywhere. It will work, but previews will be mixed into the broadcast: do not use the CUE editor or the Recorder while you are on air.</div>
+  <div class="nota ojo"><b>Careful with “Restart” in Outputs.</b> It detects the cards again, and to do so it stops and unloads every player. Do not click it on air.</div>
+  <p>PalaRadio opens MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 and 3GP audio.</p>
+</section>
+
+<section id="primero">
+  <h2>Your first track on air in five steps</h2>
+  <ol class="pasos">
+    <li>In <b>Lists</b> (bottom right) click <b>Music</b>.</li>
+    <li>Click the <b>+</b> button, find a folder on your computer and choose one or more audio files.</li>
+    <li><b>Double-click</b> a track. It loads into the first free player: first 1, then 2, 3 and 4.</li>
+    <li>Click <b>Play</b> on that player, or press <kbd>Q</kbd> if it is Player 1. It is now playing.</li>
+    <li>To finish, click <b>Stop</b> or press <kbd>W</kbd>. The track does not cut off: it fades during the seconds set in Fade out.</li>
+  </ol>
+  <p>If you would rather pick the player yourself, drag the track with the mouse and drop it on the one you want.</p>
+  <div class="nota"><b>If the keys do not respond,</b> the cursor is probably inside a search box. Click outside it and try again.</div>
+</section>
+
+<section id="ventana">
+  <h2>The window and its workspaces</h2>
+  <p>The <b>Menu</b> button holds Workspace, Statistics, Help (<kbd>F1</kbd>), Tutorial (this page), About, Minimize, Restart and Exit (<kbd>Alt+F4</kbd>). The workspace shows only what you need:</p>
+  <figure class="cap"><img src="capturas/en/menu.jpg" width="633" height="356" alt="Menu open at Workspace"><figcaption>Menu → Workspace. The check mark shows what is active.</figcaption></figure>
+
+  <div class="tabla"><table>
+    <tr><th>Workspace</th><th>When to use it</th></tr>
+    <tr><td>Full (Players 1 to 5)</td><td>A live program with everything in view.</td></tr>
+    <tr><td>Players 1, 2, 3 and 4 only</td><td>Manual operation, with no automatic playlist.</td></tr>
+    <tr><td>Players 1, 2 and 5 only</td><td>Automatic playlist with two backup players.</td></tr>
+    <tr><td>Players 1 to 4 on one side, 5 on the other</td><td>All five in view on a square screen, such as a 17-inch one (1280 × 1024).</td></tr>
+    <tr><td>Player 5 only</td><td>Automated radio. Double-clicking in a list adds the track to the end of Player 5.</td></tr>
+    <tr><td>Show Carts</td><td>Shows or hides the nine buttons in any of the above.</td></tr>
+  </table></div>
+  <p>The first time, PalaRadio measures the screen and opens the workspace that suits it; if you choose one that does not fit well, it tells you and recommends another. After that it remembers yours, though it measures again if you change screens. If you hide a player that is playing it warns you; if you accept, it keeps playing out of sight. With the carts hidden, keys <kbd>1</kbd> to <kbd>9</kbd> fire nothing.</p>
+  <h3>Statistics</h3>
+  <p><b>Menu → Statistics</b> shows the most played tracks by week, month, year or between two dates. Click <b>Generate</b> and, if you need it, <b>Export</b> to Excel (CSV) or text. Only tracks from <b>Music</b> and <b>Other</b> longer than 2 minutes that played for more than 85 % are counted.</p>
+</section>
+
+<section id="archivos">
+  <h2>Finding your audio</h2>
+  <h3>With the Explorer</h3>
+  <ol class="pasos">
+    <li>In the <b>Explorer</b> tab open a folder in the tree on the left. Its audio files appear on the right.</li>
+    <li>Type in the search box to see only the ones that match.</li>
+    <li>To listen to a file before using it, select it and click the <b>speaker</b>, to the right of the search box. It plays through the Monitor (CUE) output. While it plays, the search box shows how far it has got (click or drag on the bar to move) and the speaker shows an X: click it to stop and go back to searching.</li>
+    <li>Drag a file to a list, a player or a cart. You can also drag a whole folder to a list: all its audio files are added, including those in subfolders.</li>
+  </ol>
+  <p>To have it always open in your music folder, choose it in <b>Settings → General → Explorer start folder</b> and then save your profile.</p>
+  <h3>With Search</h3>
+  <p>Use it to find a track without knowing which folder it is in. First you have to tell it where to look:</p>
+  <ol class="pasos">
+    <li>In the <b>Search</b> tab click <b>CATALOGS</b> and add your music folder. Wait until it has been read.</li>
+    <li>Click <b>SEARCH</b> and type part of the name.</li>
+    <li>Drag the result wherever you need it.</li>
+  </ol>
+  <p>If you add music to that folder and it does not show up, go back to CATALOGS, select the folder and click the <b>Update Folder</b> button.</p>
+</section>
+
+<section id="listas">
+  <h2>Lists: your material sorted by category</h2>
+  <p>There are ten: Other, Ads, Jingles, Mentions, Bumpers, Promos, Music, Effects, Spots and News. Each button shows its own list.</p>
+  <div class="tabla"><table>
+    <tr><th>I want to…</th><th>How to do it</th></tr>
+    <tr><td>Add audio</td><td>The <b>+</b> button, or drag files and folders.</td></tr>
+    <tr><td>Remove audio</td><td>Select it and press <kbd>Delete</kbd>. It only leaves the list; the file is not deleted.</td></tr>
+    <tr><td>Change the order</td><td>Drag the tracks inside the list.</td></tr>
+    <tr><td>Have a track in two lists</td><td>Drag it onto the other list's button. It is added there and also stays here.</td></tr>
+    <tr><td>Move it to another list</td><td>Right-click → <b>Move to list</b>.</td></tr>
+    <tr><td>Know how long several last</td><td>Select them and right-click → <b>Selection duration</b>.</td></tr>
+    <tr><td>Find one</td><td>Type in <b>Search in list</b>, below the list.</td></tr>
+    <tr><td>Listen to one off air</td><td>Select it and click the <b>speaker</b>, next to the <b>+</b> button. It plays through the Monitor (CUE) output. While it plays, the search box shows how far it has got: click or drag on the bar to move. The same speaker stops it. While the CUE editor is open, the speaker buttons are disabled.</td></tr>
+  </table></div>
+  <figure class="cap"><img src="capturas/en/menu_lista.jpg" width="393" height="202" alt="Right-click menu in a list"><figcaption>The right-click menu on a track.</figcaption></figure>
+  <p>In the <b>St.</b> column, the green speaker means the track is loaded in a player; the orange one, that it is playing.</p>
+  <h3>The Peak % column</h3>
+  <p>It shows the loudest point of each audio file; 100 % is the maximum possible. Those marked <b>▼</b> are low and may sound weak next to the rest. Fix them in the <a href="#grabador">Recorder</a> with Normalize. The threshold is changed in <b>Settings → General</b>.</p>
+  <figure class="cap"><img src="capturas/en/general.jpg" width="648" height="402" alt="Settings, General"><figcaption>Settings → General: here you will find the language, Autosave, the Work Folder and the Peak threshold. The folder shown is an example.</figcaption></figure>
+  <h3>News that arrives on its own</h3>
+  <p>If the newsroom leaves its audio in a folder, even a network one, PalaRadio can watch it:</p>
+  <ol class="pasos">
+    <li>Go to <b>Settings → General → Work Folder</b> and choose the folder.</li>
+    <li>Turn on <b>Monitor</b>. <b>● Watching</b> should appear.</li>
+    <li>From now on, each new audio file goes into the <b>News</b> list and a notification at the bottom right shows its name. The notification stays until you click it.</li>
+  </ol>
+  <p>To change the folder, turn Monitor off first.</p>
+</section>
+
+<section id="manuales">
+  <h2>Players 1 to 4: going on air by hand</h2>
+  <figure class="cap"><img src="capturas/en/repro.jpg" width="469" height="248" alt="Player 1 playing"><figcaption>Player 1 playing. On the left, the volume; on the right, the level; at the bottom, the card it plays through.</figcaption></figure>
+
+  <div class="tabla"><table>
+    <tr><th>Button</th><th>What it really does</th></tr>
+    <tr><td>Play</td><td>Starts the track. <b>If it is already playing, it starts again from the beginning.</b></td></tr>
+    <tr><td>Stop</td><td>Stops it, fading the volume out.</td></tr>
+    <tr><td>Pause</td><td>Freezes it. To carry on, click <b>Pause</b> again; Play does not respond while paused.</td></tr>
+    <tr><td>CUE 1 to 5</td><td>Jump to the points you set in the <a href="#cue">CUE editor</a>.</td></tr>
+    <tr><td>Trash can</td><td>Clears the player so you can load another track.</td></tr>
+    <tr><td>Vol</td><td>Volume of that player.</td></tr>
+  </table></div>
+  <h3>Working on the waveform</h3>
+  <figure>
+    <div class="dib"><svg viewBox="0 0 900 230" role="img" aria-label="Waveform of a track with a looped area and the red end line">
+      <rect x="330" y="50" width="170" height="130" fill="#123b37"/>
+      <path id="onda" fill="#2dd4bf" d="M40 115 L60 92 80 100 100 72 120 88 140 62 160 82 180 70 200 94 220 66 240 80 260 60 280 84 300 70 320 90 340 64 360 78 380 58 400 80 420 68 440 92 460 70 480 84 500 62 520 86 540 72 560 90 580 64 600 80 620 70 640 88 660 66 680 84 700 76 720 94 740 102 760 110 780 115 760 120 740 128 720 136 700 154 680 146 660 164 640 142 620 160 600 150 580 166 560 140 540 158 520 144 500 168 480 146 460 160 440 138 420 162 400 150 380 172 360 152 340 166 320 140 300 160 280 146 260 170 240 150 220 164 200 136 180 160 160 148 140 168 120 142 100 158 80 130 60 138Z"/>
+      <path d="M40 115H860" stroke="#3e4654"/>
+      <path d="M752 40V190" stroke="#ef4444" stroke-width="4"/>
+      <text x="40" y="215">Click, stopped: start here</text>
+      <text x="330" y="36">Drag, playing: loop this area</text>
+      <text x="636" y="215">Red line: the track ends here</text>
+    </svg></div>
+    <figcaption>Illustrative drawing, not a screenshot of the program.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Choose where it starts:</b> with the track stopped, click on the waveform. Right-click goes back to the beginning.</li>
+    <li><b>Jump to another point:</b> double-click while it plays.</li>
+    <li><b>Loop a section</b> (for example, the music bed under the presenter): drag over it while it plays. Right-click removes the loop and the track carries on.</li>
+    <li><b>Loop between two CUEs:</b> <kbd>Shift</kbd> + click between them.</li>
+    <li><b>End earlier or later:</b> grab the red line and move it. It lasts until you load another track.</li>
+  </ul>
+  <h3>Linking two players</h3>
+  <p>With <b>Settings → Players → Link players</b>, 1 works with 2 and 3 with 4. When a track reaches its end, whatever is loaded in its partner starts. It also works by hand: if you press Play on one, the other stops.</p>
+  <ol class="pasos">
+    <li>Turn on <b>1 and 2</b>.</li>
+    <li>Load one track in 1 and another in 2. Press Play on 1.</li>
+    <li>While 2 is playing, load another in 1. This way you can chain tracks with no gaps.</li>
+  </ol>
+</section>
+
+<section id="cue">
+  <h2>CUE: marking exact points in a track</h2>
+  <p>Use it to skip an intro, go straight to the chorus or have a line from an interview ready. You hear it through the Monitor (CUE) output.</p>
+  <ol class="pasos">
+    <li>In a list, right-click the track → <b>Cue</b>.</li>
+    <li>Press <kbd>Space</kbd> to listen.</li>
+    <li>At the right moment press a key from <kbd>1</kbd> to <kbd>5</kbd>. If that CUE is empty, it is set there; if it already had a point, it jumps to it.</li>
+    <li>To set a used one again: <kbd>Shift</kbd> + its number. To fine-tune it, drag the mark on the waveform; <b>Zoom</b> makes it easier.</li>
+    <li>If the track should start or end at a CUE, click <b>IN</b> or <b>OUT</b> and then the card you want. Whatever is left out goes dark.</li>
+    <li>Click <b>Save</b>.</li>
+  </ol>
+  <figure class="cap"><img src="capturas/en/cue.jpg" width="1020" height="158" alt="CUE editor with three points set"><figcaption>Three CUEs set. The track will start at 1 (IN) and end at 3 (OUT); the dark part will not play.</figcaption></figure>
+  <div class="nota ojo"><b>IN and OUT last until you close PalaRadio.</b> The five points are kept; which one is the start and which one the end has to be chosen again in the next session.</div>
+  <p>These points work in Players 1 to 4.</p>
+</section>
+
+<section id="auto">
+  <h2>Player 5: the radio that runs itself</h2>
+  <p>It plays its list from top to bottom and removes each track when it ends. The first one in the list is always the one playing.</p>
+  <figure class="cap"><img src="capturas/en/repro5.jpg" width="961" height="488" alt="Player 5 with four tracks"><figcaption>At the top, the mix line. In the list, the red hand marks an Auto-Stop track: there is no start time after it, because it depends on when you press Play.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>Drag tracks, ads and jingles from your lists to the Player 5 list.</li>
+    <li>Drag them to put them in order. The <b>Start</b> column works out when each one will play.</li>
+    <li>Click <b>Play</b>.</li>
+    <li>To bring a track forward: right-click → <b>Play next</b>. To jump to the next one right now, use the <b>Next</b> button.</li>
+  </ol>
+  <h3>Decide how each track comes in</h3>
+  <p>Right-click → <b>Edit</b>, choose an option and click <b>Save Changes</b>:</p>
+  <div class="par"><figure class="cap"><img src="capturas/en/menu_repro5.jpg" width="959" height="237" alt="Right-click menu in Player 5"><figcaption>Right-click → Edit.</figcaption></figure>
+<figure class="cap"><img src="capturas/en/editar.jpg" width="353" height="260" alt="Edit Track window"><figcaption>Choose the type; the date and time only matter for Exact and Flexible.</figcaption></figure>
+</div>
+  <div class="tabla"><table>
+    <tr><th>Type</th><th>What happens when it is reached</th><th>Example</th></tr>
+    <tr><td>Auto-Play</td><td>It comes in on its own after the previous one. This is the normal type.</td><td>Music</td></tr>
+    <tr><td>Auto-Stop</td><td>The list stops before it and waits for your Play.</td><td>The presenter is about to speak</td></tr>
+    <tr><td>Exact</td><td>At its time it goes ahead of everything and cuts whatever is playing, even if there are tracks left before it.</td><td>12:00 newscast</td></tr>
+    <tr><td>Flexible</td><td>The time is only a reference, shown in amber. It cuts nothing, and the list stops before it and waits for your Play.</td><td>A block at around 10:30</td></tr>
+  </table></div>
+  <div class="nota ojo"><b>Before leaving the radio on its own,</b> check that there is no Auto-Stop or Flexible track left: they would stop the list. And keep in mind that if the list reaches an Exact track before its time, there will be silence until it is due. Put more than enough music before it.</div>
+  <p>Two tracks cannot have the same Exact time: the second one becomes Auto-Play.</p>
+  <h3>The mix line</h3>
+  <figure class="cap"><img src="capturas/en/mezcla.jpg" width="959" height="118" alt="Player 5 mix line"><figcaption>Track 1 at the top and track 2 below. The yellow area is where both play at once; the small yellow squares are the handles.</figcaption></figure>
+  <ul>
+    <li>Drag <b>track 2</b> to choose when it comes in.</li>
+    <li>Move the <b>yellow handles</b> to make each fade longer or shorter.</li>
+    <li>The mouse wheel zooms in and out. <b>Double-click</b> goes back to the automatic mix.</li>
+  </ul>
+  <p>You can only mix if track 2 is Auto-Play.</p>
+  <h3>Preparing the next hour without touching the one on air</h3>
+  <figure class="cap"><img src="capturas/en/listas.jpg" width="1005" height="489" alt="Music list and Auxiliary List"><figcaption>On the left, the Music list. On the right, the Auxiliary List with its three buttons: open, save and send to Player 5.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>In Lists, click <b>Show / Hide Auxiliary List</b>, the button with two arrows next to Programs.</li>
+    <li>Build the playlist there, with its Auto-Stops and times if you need them.</li>
+    <li>Save it with <b>Save List</b> (.fpl file) if you want to use it another day.</li>
+    <li>Click <b>»</b> to send it to the end of Player 5. If there are tracks selected, only those are sent.</li>
+  </ol>
+  <p>You can also load a saved list directly: right-click in Player 5 → <b>Add saved list…</b> Times that have already passed become Auto-Play.</p>
+</section>
+
+<section id="cunas">
+  <h2>Carts: instant effects</h2>
+  <figure class="cap"><img src="capturas/en/cunas.jpg" width="217" height="490" alt="Carts panel with two loaded"><figcaption>Carts 1 and 2 are loaded; the rest are empty.</figcaption></figure>
+
+  <ol class="pasos">
+    <li>Drag an audio file onto one of the nine rows.</li>
+    <li>Click its button or press its key, from <kbd>1</kbd> to <kbd>9</kbd>. It plays instantly.</li>
+    <li>Press it again to stop it. Here the cut is immediate, with no fade.</li>
+  </ol>
+  <ul>
+    <li>If the player chosen in <b>Output</b> is playing, its volume drops to 70 % while the cart plays and then comes back by itself. The fader does not move.</li>
+    <li><b>Bank</b> switches between 5 banks: 45 carts in total.</li>
+    <li><b>Output</b> chooses which player's card they play through.</li>
+    <li>The trash can empties a row.</li>
+  </ul>
+  <div class="nota ojo"><b>Save them separately.</b> Carts are not part of the program (.pgl). Use <b>Carts → Save</b> to create a .lcu file and <b>Carts → Open</b> to bring it back.</div>
+</section>
+
+<section id="grabador">
+  <h2>Recorder: record, clean up and get ready</h2>
+  <h3>Recording a voice</h3>
+  <ol class="pasos">
+    <li>In the <b>Recorder</b> tab, at the bottom right, choose the microphone under <b>Input</b>.</li>
+    <li>Click <b>Record</b> and speak. If the meter shows <b>CLIP</b>, you are too loud: lower the level and try again.</li>
+    <li>Click <b>Stop</b>. Listen to it with <kbd>Space</kbd>.</li>
+    <li>Click <b>Save</b> and under “Save as type” choose WAV (lossless) or MP3 at 128, 192 or 320 kbps.</li>
+  </ol>
+  <p>If Record is disabled, there is already audio in the editor: click <b>Close</b> and you will be able to record again.</p>
+  <div class="nota ojo"><b>The Grabaciones (recordings) folder is emptied when you exit PalaRadio.</b> Anything you drag to a list without saving it first goes there. Save whatever you want to keep in another folder.</div>
+  <h3>Fixing an audio file</h3>
+  <figure class="cap"><img src="capturas/en/grabador.jpg" width="667" height="487" alt="Recorder with a section selected"><figcaption>A track open in the Recorder with 20 seconds selected.</figcaption></figure>
+
+  <p>Open a file with <b>Open</b> or drag a track onto the waveform. Drag the mouse to select; the wheel zooms and <kbd>Shift</kbd> + wheel scrolls.</p>
+  <div class="tabla"><table>
+    <tr><th>I want to…</th><th>How to do it</th></tr>
+    <tr><td>Remove a mistake</td><td>Select it and press <kbd>Delete</kbd>.</td></tr>
+    <tr><td>Keep only one section</td><td>Select it and click <b>Trim</b> (<kbd>Ctrl+T</kbd>).</td></tr>
+    <tr><td>Mute a noise without moving the rest</td><td>Select it and click <b>Silence</b> (<kbd>Ctrl+L</kbd>).</td></tr>
+    <tr><td>Soften the beginning or the end</td><td>Select it and click <b>Fade in</b> or <b>Fade out</b>.</td></tr>
+    <tr><td>Raise a quiet file</td><td><b>Normalize</b>, with nothing selected so that it affects the whole file.</td></tr>
+    <tr><td>Undo</td><td><kbd>Ctrl+Z</kbd>; redo with <kbd>Ctrl+Y</kbd>.</td></tr>
+  </table></div>
+  <p>To use it right away, drag the <b>Drag to list</b> button to a list or onto its button.</p>
+</section>
+
+<section id="guardar">
+  <h2>What is saved and where</h2>
+  <p>These are four separate things. Saving one does not save the others.</p>
+  <div class="tabla"><table>
+    <tr><th>What</th><th>What it contains</th><th>Where you save it</th></tr>
+    <tr><td>Program (.pgl)</td><td>The ten lists and the work folder. It does not include Player 5 or the carts.</td><td>Lists → Programs</td></tr>
+    <tr><td>List (.fpl)</td><td>The Auxiliary List, with types and times.</td><td>Save List button</td></tr>
+    <tr><td>Carts (.lcu)</td><td>The five banks of carts.</td><td>Carts menu</td></tr>
+    <tr><td>Profile (.cpf)</td><td>Fade, links, silence, font size, autosave and explorer folder.</td><td>Top bar → Profiles</td></tr>
+  </table></div>
+  <h3>Creating your profile</h3>
+  <ol class="pasos">
+    <li>Set up Settings the way you like.</li>
+    <li>Click <b>Profiles → New profile…</b> and type your name.</li>
+    <li>When you open PalaRadio, choose your profile in the list next to it.</li>
+  </ol>
+  <p>If you change something later, click <b>Save profile</b>; otherwise the change is lost when you exit. The audio outputs, the shortcuts and the language belong to the computer, not to the profile.</p>
+  <div class="nota"><b>The program is a template.</b> What you change in the lists while on air does not touch the .pgl file. If you want to keep the changes, click Programs → Save.</div>
+  <div class="nota"><b>Autosave is off by default.</b> Turn it on in Settings → General. If PalaRadio closes unexpectedly, the next time you open it, it will offer to recover the lists, Player 5, the carts and the Recorder. If you exit normally, that backup is deleted.</div>
+</section>
+
+<section id="ajustes">
+  <h2>The settings that change the sound the most</h2>
+  <div class="tabla"><table>
+    <tr><th>Setting</th><th>What it is for</th><th>Default</th></tr>
+    <tr><td>Fade out (sec)</td><td>Seconds a track takes to fade away. From 1 to 5.</td><td>2</td></tr>
+    <tr><td>Detect silence</td><td>Skips the silence at the beginning and end of tracks.</td><td>On</td></tr>
+    <tr><td>Start / End</td><td>Level, in dB, below which it counts as silence. If it eats soft endings, move “End” towards −30.</td><td>−35 / −15</td></tr>
+    <tr><td>Link players</td><td>Chains 1 with 2 and 3 with 4.</td><td>Off</td></tr>
+    <tr><td>Play on dbl-click</td><td>Double-clicking in a list loads the track and starts playing it. Careful on air.</td><td>Off</td></tr>
+  </table></div>
+  <h3>Changing the language</h3>
+  <p>PalaRadio works in English and in Spanish. Choose one in <b>Settings → General → Idioma / Language</b>; it changes the next time you open PalaRadio. Your lists, programs, carts and profiles work the same in both.</p>
+</section>
+
+<section id="practica">
+  <h2>Full practice: a one-hour program</h2>
+  <h3>The day before</h3>
+  <ol class="pasos">
+    <li>Fill the Music, Ads, Jingles and Bumpers lists.</li>
+    <li>Look for tracks marked ▼ and normalize them in the Recorder.</li>
+    <li>Load the carts and save them (.lcu). Save the program (.pgl).</li>
+  </ol>
+  <h3>Fifteen minutes before</h3>
+  <ol class="pasos">
+    <li>Open PalaRadio, choose your profile and open the program and the carts. When you open the program, PalaRadio asks whether to remove the current tracks: <b>Yes</b> starts clean, <b>No</b> adds to them.</li>
+    <li>Check the output written under each player.</li>
+    <li>Turn on Autosave if your profile does not have it.</li>
+    <li>Build the music block in Player 5. Set to <b>Auto-Stop</b> the track that follows each time the presenter speaks.</li>
+    <li>If there is a newscast, add it as <b>Exact</b> with its time.</li>
+  </ol>
+  <h3>On air</h3>
+  <ol class="pasos">
+    <li>Play on Player 5. When it reaches the Auto-Stop, it stops by itself.</li>
+    <li>Put a bumper in Player 1 and drag over its waveform to loop it under the voice.</li>
+    <li>Fire the effects with keys <kbd>1</kbd> to <kbd>9</kbd>.</li>
+    <li>When the voice ends: Play on Player 5 and Stop on the bumper, which fades by itself.</li>
+  </ol>
+</section>
+
+<section id="problemas">
+  <h2>If something goes wrong</h2>
+  <div class="tabla"><table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>A player moves but you hear nothing</td><td>Check which card it uses, under its buttons, and its Vol. Fix it in Settings → Outputs.</td></tr>
+    <tr><td>You double-click and nothing loads</td><td>All four players are busy. Clear one with the trash can.</td></tr>
+    <tr><td>Play does not respond</td><td>It is probably paused: click Pause again.</td></tr>
+    <tr><td>Player 5 stopped</td><td>Look at the first track: it may be Auto-Stop, have a time or be in red. Press Play or remove it.</td></tr>
+    <tr><td>A track in red in Player 5</td><td>It cannot be read right now, almost always because of the network. PalaRadio keeps trying; if it gets there without success, it stops and you decide.</td></tr>
+    <tr><td>A card was disconnected on air</td><td>The track stays stopped where it was and carries on by itself when the card comes back. If there is another free player with a different card, PalaRadio offers to move the track there; it does not do it without your permission.</td></tr>
+    <tr><td>“An audio output is missing” when opening</td><td>It did not find your card and is using the Windows one. Connect it and choose it again in Settings → Outputs.</td></tr>
+    <tr><td>“PalaRadio is already open”</td><td>It can only be opened once. Look for it in the taskbar.</td></tr>
+    <tr><td>“PalaRadio has expired”</td><td>This is a trial version with a limited period of use. When it ends, you need to install a new version.</td></tr>
+  </table></div>
+</section>
+
+<section id="atajos">
+  <h2>Shortcut sheet</h2>
+  <div class="tabla"><table>
+    <tr><th>Player</th><th>Play</th><th>Stop</th><th>Pause</th></tr>
+    <tr><td>Player 1</td><td><kbd>Q</kbd></td><td><kbd>W</kbd></td><td><kbd>E</kbd></td></tr>
+    <tr><td>Player 2</td><td><kbd>A</kbd></td><td><kbd>S</kbd></td><td><kbd>D</kbd></td></tr>
+    <tr><td>Player 3</td><td><kbd>I</kbd></td><td><kbd>O</kbd></td><td><kbd>P</kbd></td></tr>
+    <tr><td>Player 4</td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td></tr>
+    <tr><td>Player 5</td><td colspan="3">No keys by default; you can assign them</td></tr>
+  </table></div>
+  <p>Change them in <b>Settings → Shortcuts</b>: click a key and press the new one. <kbd>Esc</kbd> cancels and <kbd>Backspace</kbd> removes it.</p>
+  <div class="tabla"><table>
+    <tr><th>Where</th><th>Keys</th></tr>
+    <tr><td>Carts</td><td><kbd>1</kbd> to <kbd>9</kbd>, also on the numeric keypad</td></tr>
+    <tr><td>Lists</td><td><kbd>Delete</kbd> remove</td></tr>
+    <tr><td>CUE editor</td><td><kbd>Space</kbd> listen · <kbd>1</kbd> to <kbd>5</kbd> set or go · <kbd>Shift</kbd> + number set again · <kbd>Esc</kbd> close</td></tr>
+    <tr><td>Recorder</td><td><kbd>Space</kbd> listen · <kbd>Ctrl+X</kbd> <kbd>Ctrl+C</kbd> <kbd>Ctrl+V</kbd> cut, copy, paste · <kbd>Ctrl+A</kbd> all · <kbd>Ctrl+T</kbd> trim · <kbd>Ctrl+L</kbd> silence · <kbd>Ctrl+S</kbd> save · <kbd>Ctrl+Z</kbd> <kbd>Ctrl+Y</kbd> undo, redo</td></tr>
+    <tr><td>Whole program</td><td><kbd>F1</kbd> quick guide · <kbd>Alt+F4</kbd> exit</td></tr>
+  </table></div>
+</section>
+
+<footer><p>PalaRadio 1.0 Tutorial, trial version. Free edition, for personal and non-commercial use only. To have it on paper or as a PDF, print this page with Ctrl+P.</p></footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PalaRadio: radio playout software for Windows</title>
+<meta name="description" content="PalaRadio is a free program for running a radio station on Windows: five players, automatic playlist, 45 carts, lists by category and a recorder. For personal and non-commercial use.">
+<link rel="canonical" href="https://palaradio.com/en/">
+<link rel="alternate" hreflang="es" href="https://palaradio.com/">
+<link rel="alternate" hreflang="en" href="https://palaradio.com/en/">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* Colores del icono y del propio programa (Tema.cs) */
+:root{color-scheme:dark;--fondo:#0e1014;--panel:#161920;--alto:#1d2129;--borde:#2a303b;--texto:#f5f6f8;--suave:#c4c9d2;--turq:#00f2e1;--verde:#22e055;--play:#22c55e;--stop:#ef4444;--pausa:#f5b301}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(31px,3.8vw,46px)}
+h3{font-size:24px;line-height:1.2}
+p{margin:0;max-width:62ch}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.banda{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.centro{max-width:1240px;margin-inline:auto}
+.suave{color:var(--suave)}
+
+header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--borde);padding:0 max(5vw,18px)}
+header .centro{display:flex;align-items:center;gap:26px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font:700 25px "Zilla Slab",Rockwell,serif;text-decoration:none;margin-right:auto}
+.marca img{width:34px}
+header nav{display:flex;gap:24px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--turq)}
+.idioma{display:flex;gap:2px;font-weight:600}
+.idioma a,.idioma span{min-height:44px;min-width:36px;display:grid;place-items:center;text-decoration:none;color:var(--suave)}
+.idioma span{color:var(--turq);box-shadow:inset 0 -3px var(--turq)}
+.idioma a:hover{color:var(--turq)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:8px;background:var(--turq);color:#06110f;font-weight:700;text-decoration:none;border:2px solid #000}
+.boton:hover{background:#7ffaf0}
+.boton.linea{background:none;color:var(--texto);border-color:#566075}
+.boton.linea:hover{border-color:var(--turq)}
+header .boton{min-height:44px;padding:6px 18px}
+
+.portada{padding:clamp(40px,5vw,72px) max(5vw,18px) 0;background:linear-gradient(var(--fondo) 62%,var(--turq) 62%);border-bottom:10px solid #000}
+.portada .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 60px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nota{font-size:15px;color:var(--suave);margin-top:14px}
+.portada .captura{border:6px solid #000;border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden}
+.portada .captura img{width:100%}
+
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 60px;align-items:center}
+.par.inverso{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.par p{margin-top:16px}
+.foto{border:1px solid var(--borde);border-radius:10px;overflow:hidden;background:#000}
+.foto img{width:100%}
+.gris{background:var(--panel)}
+dl{margin:24px 0 0}
+dt{font-weight:700;color:var(--turq)}
+dd{margin:0 0 12px;color:var(--suave)}
+
+/* Teclado */
+.teclado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.grupo{background:var(--fondo);border:1px solid var(--borde);border-radius:12px;padding:20px}
+.grupo.ancho{grid-column:1/-1}
+.teclas{display:flex;gap:10px;margin-top:14px}
+.tecla{flex:1;background:var(--alto);border:1px solid #3e4654;border-bottom-width:5px;border-radius:9px;text-align:center;padding:10px 2px;font-size:14px;color:var(--suave)}
+.tecla b{display:block;font:700 28px/1.15 "Zilla Slab",Rockwell,serif;color:var(--texto)}
+.tecla.pl b{color:var(--play)}.tecla.st b{color:#ff7070}.tecla.pa b{color:var(--pausa)}
+
+.mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;margin-top:36px}
+.mas p{margin-top:8px;color:var(--suave)}
+
+/* Descarga */
+.descarga{background:var(--verde);color:#170e00;border-block:10px solid #000}
+.descarga p{margin-top:14px}
+.versiones{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 0 26px}
+.version{background:var(--fondo);color:var(--texto);border-radius:14px;padding:28px}
+.version ul{margin:14px 0 22px;padding-left:20px;color:var(--suave)}
+.version .boton{width:100%}
+.descarga strong{font-weight:700}
+.cuenta{font-size:21px;font-weight:600;margin-bottom:22px}
+
+details{border-bottom:1px solid var(--borde)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px}
+summary:hover{color:var(--turq)}
+details p{padding-bottom:20px;color:var(--suave)}
+.ayuda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 70px;align-items:start}
+.ayuda .boton{margin-top:24px}
+
+footer{background:#000;padding:38px max(5vw,18px);color:var(--suave);font-size:15px}
+footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;justify-content:space-between}
+
+@media(max-width:860px){
+  header nav{display:none}
+  header .centro{gap:14px}
+  .portada .texto,.par,.par.inverso,.ayuda{grid-template-columns:minmax(0,1fr)}
+  .par.inverso .foto{order:2}
+  .mas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portada{background:linear-gradient(var(--fondo) 80%,var(--turq) 80%)}
+}
+@media(max-width:600px){
+  .mas,.versiones,.teclado{grid-template-columns:minmax(0,1fr)}
+  .nueve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grupo{padding:16px}
+  .grupo:nth-child(n+2){order:2}.grupo:nth-child(3){order:1}.grupo.ancho{order:3}
+  .version{padding:22px}
+  header .centro{gap:10px}
+  .marca{font-size:21px;gap:7px}
+  .marca img{width:28px}
+  header .boton{padding:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header><div class="centro">
+  <a class="marca" href="#inicio"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+  <nav aria-label="Sections">
+    <a href="#funciones">Features</a>
+    <a href="#teclado">Keyboard</a>
+    <a href="#ayuda">Help</a>
+  </nav>
+  <div class="idioma"><a href="../" hreflang="es" lang="es" aria-label="Español">ES</a><span aria-current="true">EN</span></div>
+  <a class="boton" href="#descargar">Download</a>
+</div></header>
+
+<main id="inicio">
+<section class="portada"><div class="centro">
+  <div class="texto">
+    <h1>Your radio on air, from a single window</h1>
+    <div>
+      <p>Play music by hand or let the playlist run on its own. Fire carts with a key and record your voice without leaving the program.</p>
+      <div class="acciones">
+        <a class="boton" href="#descargar">Download for free</a>
+        <a class="boton linea" href="../tutorial/Tutorial_PalaRadio_en.html">See the tutorial</a>
+      </div>
+      <p class="nota">For Windows 10 and 11. Personal and non-commercial use.</p>
+    </div>
+  </div>
+  <div class="captura"><img src="../tutorial/capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio window: four players at the sides, the automatic playlist in the center, and the settings, carts and lists at the bottom"></div>
+</div></section>
+
+<section class="banda" id="funciones"><div class="centro par">
+  <div>
+    <h2>A playlist that runs itself</h2>
+    <p class="suave">Player 5 plays its list from top to bottom, crossfades the tracks and works out when each one will play. You decide how each track comes in:</p>
+    <dl>
+      <dt>Automatic</dt><dd>It comes in as soon as the previous one ends.</dd>
+      <dt>With a stop</dt><dd>The list stops and waits for your Play, so the presenter can speak.</dd>
+      <dt>At an exact time</dt><dd>The 12:00 newscast starts at 12:00, even if there are tracks left before it.</dd>
+    </dl>
+  </div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/en/repro5.jpg" width="961" height="488" alt="Player 5 with the mix line at the top and four tracks in the list"></div>
+</div></section>
+
+<section class="banda gris"><div class="centro par inverso">
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/en/listas.jpg" width="1005" height="489" alt="Music list next to the Auxiliary List"></div>
+  <div>
+    <h2>All your material, in order</h2>
+    <p class="suave">Ten lists by category: music, ads, jingles, bumpers, news and more. Drag a track to a player and you are ready.</p>
+    <p class="suave">The Peak column points out the files that will sound weak, and the speaker button lets you hear any of them in your headphones before they go on air.</p>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro par">
+  <div>
+    <h2>Record and fix it right there</h2>
+    <p class="suave">Record a voice, remove the mistake, soften the ending and raise the volume. Then drag it to a list, or save it as WAV or MP3.</p>
+  </div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/en/grabador.jpg" width="667" height="487" alt="Recorder with a section of the audio selected"></div>
+</div></section>
+
+<section class="banda gris" id="teclado"><div class="centro">
+  <h2>On air, without reaching for the mouse</h2>
+  <p class="suave" style="margin-top:16px">Each manual player has three keys side by side. You can change them in Settings.</p>
+  <div class="teclado" id="mapa">
+    <div class="grupo"><h3>Player 1</h3><div class="teclas"><div class="tecla pl"><b>Q</b>Play</div><div class="tecla st"><b>W</b>Stop</div><div class="tecla pa"><b>E</b>Pause</div></div></div>
+    <div class="grupo"><h3>Player 3</h3><div class="teclas"><div class="tecla pl"><b>I</b>Play</div><div class="tecla st"><b>O</b>Stop</div><div class="tecla pa"><b>P</b>Pause</div></div></div>
+    <div class="grupo"><h3>Player 2</h3><div class="teclas"><div class="tecla pl"><b>A</b>Play</div><div class="tecla st"><b>S</b>Stop</div><div class="tecla pa"><b>D</b>Pause</div></div></div>
+    <div class="grupo"><h3>Player 4</h3><div class="teclas"><div class="tecla pl"><b>J</b>Play</div><div class="tecla st"><b>K</b>Stop</div><div class="tecla pa"><b>L</b>Pause</div></div></div>
+    <div class="grupo ancho"><h3>Carts</h3><p class="suave">Nine at hand in each of the five banks: 45 in total. The player you choose lowers by itself while they play.</p>
+      <div class="teclas nueve"><div class="tecla"><b>1</b></div><div class="tecla"><b>2</b></div><div class="tecla"><b>3</b></div><div class="tecla"><b>4</b></div><div class="tecla"><b>5</b></div><div class="tecla"><b>6</b></div><div class="tecla"><b>7</b></div><div class="tecla"><b>8</b></div><div class="tecla"><b>9</b></div></div></div>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro">
+  <h2>Built for the unexpected</h2>
+  <div class="mas">
+    <div><h3>Several sound cards</h3><p>Each player can use a different one, and your headphones another.</p></div>
+    <div><h3>If a card drops out</h3><p>The track stops where it is and carries on when the card comes back. You can also move it to another player.</p></div>
+    <div><h3>If the program closes</h3><p>With Autosave on, it offers to recover the lists, the playlist and the carts.</p></div>
+    <div><h3>Five CUE points</h3><p>Mark the chorus or skip the intro, and start right there with one button.</p></div>
+    <div><h3>News that arrives on its own</h3><p>PalaRadio watches a folder and adds each new audio file to the list.</p></div>
+    <div><h3>Most played</h3><p>Statistics by week, month or year, which you can export to Excel.</p></div>
+  </div>
+</div></section>
+
+<section class="banda descarga" id="descargar"><div class="centro">
+  <h2>Download PalaRadio 1.1.0</h2>
+  <p>It is free and takes about 4 MB. It comes in English and Spanish: you pick the language when you install it. Choose the installer for your Windows.</p>
+  <div class="versiones">
+    <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-instalador="Win11" href="#descargar">Download for Windows 11</a></div>
+    <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-instalador="Win10" href="#descargar">Download for Windows 10</a></div>
+  </div>
+  <p class="cuenta" id="cuenta" hidden></p>
+  <p><strong>Free edition, for personal and non-commercial use only.</strong> It may not be sold or used to earn income.</p>
+  <p>This is a trial version with a limited period of use. When it ends, PalaRadio will ask for an update.</p>
+</div></section>
+
+<section class="banda" id="ayuda"><div class="centro ayuda">
+  <div>
+    <h2>Before you install</h2>
+    <p class="suave" style="margin-top:16px">The tutorial takes you step by step, from your first track to a one-hour program.</p>
+    <a class="boton linea" href="../tutorial/Tutorial_PalaRadio_en.html">Open the tutorial</a>
+  </div>
+  <div>
+    <details open><summary>What do I do if Windows shows a warning when installing?</summary><p>You may see “Windows protected your PC”, because the program is new and not widely known yet. Check that you downloaded it from this page, click “More info” and then “Run anyway”.</p></details>
+    <details><summary>How do I know which Windows I have?</summary><p>Press the Windows key + R, type winver and press Enter. The installer also checks it and tells you if you picked the wrong one.</p></details>
+    <details><summary>Which audio files does it open?</summary><p>MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 and 3GP.</p></details>
+    <details><summary>Do I need more than one sound card?</summary><p>No, it works with one. But whatever you listen to through the monitor will be mixed into the broadcast. With two you can prepare tracks in your headphones while you are on air.</p></details>
+    <details><summary>Does PalaRadio stream over the internet?</summary><p>No. It sends the audio to your sound card. To broadcast over the internet you also need a streaming program.</p></details>
+    <details><summary>Can I change the language later?</summary><p>Yes. In Settings → General you choose English or Spanish, and it changes the next time you open PalaRadio. Your lists and programs work the same in both.</p></details>
+    <details><summary>Can I use it at a commercial station?</summary><p>No. This edition is for personal and non-commercial use only.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="centro">
+  <a class="marca" href="#inicio" style="color:#fff;margin:0"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+  <p>© 2026 PalaRadio. Uses <a href="https://www.un4seen.com/">BASS</a>, by Un4seen Developments, and BASS.NET, by radio42.</p>
+  <p>Contact: <a href="mailto:wg.palaradio@gmail.com">wg.palaradio@gmail.com</a></p>
+</div></footer>
+
+<script>
+/* Contadores: si un dato está vacío, no se cuenta ni se muestra nada. */
+const REPO = 'willygg58/palaradio'; // repositorio público con los instaladores en Releases
+const GOATCOUNTER = 'palaradio'; // código de la cuenta: lo que va delante de .goatcounter.com
+const VISITAS_DESDE = '2026-12-19'; // no se muestran las anteriores, que eran pruebas
+const MINIMO = 1;       // cada número se muestra a partir de esta cantidad
+
+(async () => {
+  const json = async url => { const r = await fetch(url); if (!r.ok) throw r.status; return r.json(); };
+
+  // Descargas: GitHub lleva la cuenta de cada archivo; se suman las de todas las versiones
+  const descargas = async () => {
+    const botones = document.querySelectorAll('[data-instalador]');
+    // Si GitHub no responde, los botones llevan a la página de la última versión
+    botones.forEach(b => b.href = `https://github.com/${REPO}/releases/latest`);
+    const versiones = (await json(`https://api.github.com/repos/${REPO}/releases?per_page=100`)).filter(v => !v.draft);
+    const ultima = versiones.find(v => !v.prerelease);
+    botones.forEach(b => {
+      const a = ultima && ultima.assets.find(x => x.name.includes(b.dataset.instalador) && x.name.endsWith('.exe'));
+      if (a) b.href = a.browser_download_url;
+    });
+    return versiones.flatMap(v => v.assets).filter(a => a.name.endsWith('.exe')).reduce((n, a) => n + a.download_count, 0);
+  };
+
+  // Visitas: hay que activar «Allow adding visitor counts on your website» en GoatCounter
+  const visitas = async () => {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.body.append(s);
+    return Number(String((await json(`https://${GOATCOUNTER}.goatcounter.com/counter/TOTAL.json?start=${VISITAS_DESDE}`)).count).replace(/\D/g, ''));
+  };
+
+  // Uno puede fallar sin que se pierda el otro
+  const [d, v] = await Promise.all([REPO ? descargas().catch(() => 0) : 0, GOATCOUNTER ? visitas().catch(() => 0) : 0]);
+  const texto = (n, uno, varios) => n >= MINIMO ? [`${n.toLocaleString('en', { useGrouping: 'always' })} ${n === 1 ? uno : varios}`] : [];
+  const partes = [...texto(d, 'download', 'downloads'), ...texto(v, 'visit', 'visits')];
+  const cuenta = document.getElementById('cuenta');
+  cuenta.textContent = partes.join(' · ');
+  cuenta.hidden = !partes.length;
+})();
+</script>
+</body>
+</html>

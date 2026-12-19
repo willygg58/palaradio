@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PalaRadio: programa de radio para Windows</title>
 <meta name="description" content="PalaRadio es un programa gratuito para hacer radio en Windows: cinco reproductores, playlist automática, 45 cuñas, listas por categoría y grabador. Para uso personal y no comercial.">
+<link rel="canonical" href="https://palaradio.com/">
+<link rel="alternate" hreflang="es" href="https://palaradio.com/">
+<link rel="alternate" hreflang="en" href="https://palaradio.com/en/">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +37,10 @@ header .centro{display:flex;align-items:center;gap:26px;min-height:64px}
 header nav{display:flex;gap:24px}
 header nav a{text-decoration:none;padding:10px 0}
 header nav a:hover{color:var(--turq)}
+.idioma{display:flex;gap:2px;font-weight:600}
+.idioma a,.idioma span{min-height:44px;min-width:36px;display:grid;place-items:center;text-decoration:none;color:var(--suave)}
+.idioma span{color:var(--turq);box-shadow:inset 0 -3px var(--turq)}
+.idioma a:hover{color:var(--turq)}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:8px;background:var(--turq);color:#06110f;font-weight:700;text-decoration:none;border:2px solid #000}
 .boton:hover{background:#7ffaf0}
 .boton.linea{background:none;color:var(--texto);border-color:#566075}
@@ -91,6 +98,7 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
 
 @media(max-width:860px){
   header nav{display:none}
+  header .centro{gap:14px}
   .portada .texto,.par,.par.inverso,.ayuda{grid-template-columns:minmax(0,1fr)}
   .par.inverso .foto{order:2}
   .mas{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -102,6 +110,10 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
   .grupo{padding:16px}
   .grupo:nth-child(n+2){order:2}.grupo:nth-child(3){order:1}.grupo.ancho{order:3}
   .version{padding:22px}
+  header .centro{gap:10px}
+  .marca{font-size:21px;gap:7px}
+  .marca img{width:28px}
+  header .boton{padding:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -116,6 +128,7 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
     <a href="#teclado">Teclado</a>
     <a href="#ayuda">Ayuda</a>
   </nav>
+  <div class="idioma"><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
   <a class="boton" href="#descargar">Descargar</a>
 </div></header>
 
@@ -191,8 +204,8 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
 </div></section>
 
 <section class="banda descarga" id="descargar"><div class="centro">
-  <h2>Descarga PalaRadio 1.0.0</h2>
-  <p>Es gratis y ocupa unos 4 MB. Elige el instalador de tu Windows.</p>
+  <h2>Descarga PalaRadio 1.1.0</h2>
+  <p>Es gratis y ocupa unos 4 MB. Está en español y en inglés: eliges el idioma al instalar. Elige el instalador de tu Windows.</p>
   <div class="versiones">
     <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-instalador="Win11" href="#descargar">Descargar para Windows 11</a></div>
     <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-instalador="Win10" href="#descargar">Descargar para Windows 10</a></div>
@@ -214,6 +227,7 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
     <details><summary>¿Qué archivos de audio abre?</summary><p>MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 y 3GP.</p></details>
     <details><summary>¿Necesito más de una tarjeta de sonido?</summary><p>No, con una funciona. Pero lo que escuches por el monitor saldrá mezclado con el aire. Con dos puedes preparar temas por los audífonos mientras transmites.</p></details>
     <details><summary>¿PalaRadio transmite por internet?</summary><p>No. Saca el audio por tu tarjeta de sonido. Para emitir por internet necesitas además un programa de streaming.</p></details>
+    <details><summary>¿Puedo cambiar el idioma después?</summary><p>Sí. En Ajustes → General eliges español o inglés, y cambia la próxima vez que abras PalaRadio. Tus listas y programas sirven igual en los dos.</p></details>
     <details><summary>¿Puedo usarlo en una emisora comercial?</summary><p>No. Esta edición es solo para uso personal y no comercial.</p></details>
   </div>
 </div></section>
