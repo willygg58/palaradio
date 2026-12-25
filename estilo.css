@@ -2,6 +2,7 @@
 :root{color-scheme:dark;--fondo:#0e1014;--panel:#161920;--alto:#1d2129;--borde:#2a303b;--texto:#f5f6f8;--suave:#c4c9d2;--turq:#00f2e1;--verde:#22e055;--play:#22c55e;--stop:#ef4444;--pausa:#f5b301}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+html:has(.sitio .producto){scroll-padding-top:128px} /* cabecera de dos filas */
 body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -15,23 +16,13 @@ p{margin:0;max-width:62ch}
 .centro{max-width:1240px;margin-inline:auto}
 .suave{color:var(--suave)}
 
-header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--borde);padding:0 max(5vw,18px)}
-header .centro{display:flex;align-items:center;gap:26px;min-height:64px}
-.marca{display:flex;align-items:center;gap:10px;font:700 25px "Zilla Slab",Rockwell,serif;text-decoration:none;margin-right:auto}
+/* La cabecera está en cabecera.css; esta marca es la del pie */
+.marca{display:flex;align-items:center;gap:10px;font:700 25px "Zilla Slab",Rockwell,serif;text-decoration:none}
 .marca img{width:34px}
-.marca span{color:var(--turq)}
-header nav{display:flex;gap:24px}
-header nav a{text-decoration:none;padding:10px 0}
-header nav a:hover{color:var(--turq)}
-.idioma{display:flex;gap:2px;font-weight:600}
-.idioma a,.idioma span{min-height:44px;min-width:36px;display:grid;place-items:center;text-decoration:none;color:var(--suave)}
-.idioma span{color:var(--turq);box-shadow:inset 0 -3px var(--turq)}
-.idioma a:hover{color:var(--turq)}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:8px;background:var(--turq);color:#06110f;font-weight:700;text-decoration:none;border:2px solid #000}
 .boton:hover{background:#7ffaf0}
 .boton.linea{background:none;color:var(--texto);border-color:#566075}
 .boton.linea:hover{border-color:var(--turq)}
-header .boton{min-height:44px;padding:6px 18px}
 
 .portada{padding:clamp(40px,5vw,72px) max(5vw,18px) 0;background:linear-gradient(var(--fondo) 62%,var(--turq) 62%);border-bottom:10px solid #000}
 .portada .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 60px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
@@ -97,8 +88,6 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
 
 @media(max-width:860px){
   .ficha{grid-template-columns:minmax(0,1fr)}
-  header nav{display:none}
-  header .centro{gap:14px}
   .portada .texto,.par,.par.inverso,.ayuda{grid-template-columns:minmax(0,1fr)}
   .par.inverso .foto{order:2}
   .mas{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,10 +99,7 @@ footer .centro{display:flex;flex-wrap:wrap;gap:18px 50px;align-items:center;just
   .grupo{padding:16px}
   .grupo:nth-child(n+2){order:2}.grupo:nth-child(3){order:1}.grupo.ancho{order:3}
   .version{padding:22px}
-  header .centro{gap:10px}
   .marca{font-size:21px;gap:7px}
-  header .marca span{display:none}
   .marca img{width:28px}
-  header .boton{padding:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

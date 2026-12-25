@@ -13,21 +13,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
 <link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../cabecera.css">
 </head>
 <body>
 
 
-<header><div class="centro">
-  <a class="marca" href="../"><img src="../icono.png" alt="" width="34" height="34"><b>PalaRadio <span>Player</span></b></a>
-  <nav aria-label="Secciones">
-    <a href="../">Inicio</a>
-    <a href="#funciones">Funciones</a>
-    <a href="#teclado">Teclado</a>
-    <a href="#ayuda">Ayuda</a>
-  </nav>
-  <div class="idioma"><span aria-current="true">ES</span><a href="../en/player/" hreflang="en" lang="en" aria-label="English">EN</a></div>
-  <a class="boton" href="#descargar">Descargar</a>
-</div></header>
+<div class="sitio" role="banner">
+  <div class="fila"><div>
+    <a class="marca" href="../"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+    <nav aria-label="PalaRadio">
+      <details class="menu"><summary>Productos</summary>
+        <!-- Un enlace por producto -->
+        <div class="opciones">
+          <a href="../player/"><b>PalaRadio <span>Player</span></b><small>El reproductor para salir al aire</small></a>
+        </div>
+      </details>
+      <a class="resto" href="../#proyecto">El proyecto</a>
+      <a class="resto" href="../#contacto">Contacto</a>
+    </nav>
+    <div class="idioma"><span aria-current="true">ES</span><a href="../en/player/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+  </div></div>
+  <div class="fila"><div>
+    <a class="producto" href="#inicio">PalaRadio <span>Player</span></a>
+    <nav aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#teclado">Teclado</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <a class="boton" href="#descargar">Descargar</a>
+  </div></div>
+</div>
 
 <main id="inicio">
 <section class="portada"><div class="centro">
@@ -137,6 +152,7 @@
   <p>Contacto: <a href="mailto:wg.palaradio@gmail.com">wg.palaradio@gmail.com</a></p>
 </div></footer>
 
+<script src="../cabecera.js"></script>
 <script src="../contadores.js"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
 <link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../cabecera.css">
 <script>
 /* Enlaces de cuando esta página era la del reproductor */
 if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) location.replace('player/' + location.hash);
@@ -20,15 +21,22 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
 </head>
 <body>
 
-<header><div class="centro">
-  <a class="marca" href="#inicio"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
-  <nav aria-label="Sections">
-    <a href="#productos">Products</a>
-    <a href="#proyecto">The project</a>
-    <a href="#contacto">Contact</a>
-  </nav>
-  <div class="idioma"><a href="../" hreflang="es" lang="es" aria-label="Español">ES</a><span aria-current="true">EN</span></div>
-</div></header>
+<div class="sitio" role="banner">
+  <div class="fila"><div>
+    <a class="marca" href="#inicio"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+    <nav aria-label="PalaRadio">
+      <details class="menu"><summary>Products</summary>
+        <!-- Un enlace por producto -->
+        <div class="opciones">
+          <a href="player/"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+        </div>
+      </details>
+      <a class="resto" href="#proyecto">The project</a>
+      <a class="resto" href="#contacto">Contact</a>
+    </nav>
+    <div class="idioma"><a href="../" hreflang="es" lang="es" aria-label="Español">ES</a><span aria-current="true">EN</span></div>
+  </div></div>
+</div>
 
 <main id="inicio">
 <section class="inicio"><div class="centro">
@@ -75,6 +83,7 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
   <p>Contact: <a href="mailto:wg.palaradio@gmail.com">wg.palaradio@gmail.com</a></p>
 </div></footer>
 
+<script src="../cabecera.js"></script>
 <script src="../contadores.js"></script>
 </body>
 </html>

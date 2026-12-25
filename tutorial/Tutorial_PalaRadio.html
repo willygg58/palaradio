@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tutorial de PalaRadio</title>
-<meta name="claude:search" content="Tutorial paso a paso de PalaRadio, programa de reproducción para radio. Empieza con un mapa de la ventana y sigue con prácticas: primer tema al aire, playlist automática, cuñas, CUE, grabador, ajustes, atajos y solución de problemas. Manual de uso, guía del operador.">
+<title>Tutorial de PalaRadio Player</title>
+<meta name="claude:search" content="Tutorial paso a paso de PalaRadio Player, programa de reproducción para radio. Empieza con un mapa de la ventana y sigue con prácticas: primer tema al aire, playlist automática, cuñas, CUE, grabador, ajustes, atajos y solución de problemas. Manual de uso, guía del operador.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f13);--ink:light-dark(#14181f,#f1f3f6);--sub:light-dark(#4a5361,#b9c0cb);--line:light-dark(#d5dae1,#2f3642);--teal:light-dark(#0b7d70,#2dd4bf);--mist:light-dark(#e6f6f3,#123b37);--warn:light-dark(#fff3d1,#3a2e0c);--key:light-dark(#f1f3f6,#1d222b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* Siempre oscuro, como el programa, sin depender del tema de Windows o del navegador. En papel, claro */
 @media print{:root[data-theme]{color-scheme:light}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Arial,sans-serif;overflow-x:clip}
 header,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 header{background:#14171d;color:#f5f6f8}
@@ -27,7 +27,7 @@ li{margin-block:6px}
 ol.pasos>li::marker{font-weight:700;color:var(--teal)}
 a{color:var(--teal)}
 header p{color:#d4d9e1;max-width:70ch;margin-inline:auto;margin-left:max(0px,calc((100% - 1080px)/2))}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
+nav{position:sticky;top:65px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
 nav a{flex:none;padding:9px 10px;text-decoration:none;font-size:16px;border-radius:6px}
 nav a:hover{background:var(--mist)}
 a:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
@@ -54,13 +54,32 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
 @media(max-width:600px){body{font-size:16px}.mapa b{font-size:11px;padding:1px 4px}table{font-size:14px}}
 @media print{:root{color-scheme:light}nav{display:none}body{font-size:11pt}section{padding:14px 0}header{background:none;color:#000;padding:0}header p{color:#000}h2,h3{break-after:avoid}figure,.nota,tr{break-inside:avoid}.mapa b{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="../cabecera.css">
 </head>
 <body>
 
+<div class="sitio" role="banner">
+  <div class="fila"><div>
+    <a class="marca" href="../"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+    <nav aria-label="PalaRadio">
+      <details class="menu"><summary>Productos</summary>
+        <!-- Un enlace por producto -->
+        <div class="opciones">
+          <a href="../player/"><b>PalaRadio <span>Player</span></b><small>El reproductor para salir al aire</small></a>
+        </div>
+      </details>
+      <a class="resto" href="../#proyecto">El proyecto</a>
+      <a class="resto" href="../#contacto">Contacto</a>
+    </nav>
+    <div class="idioma"><span aria-current="true">ES</span><a href="Tutorial_PalaRadio_en.html" hreflang="en" lang="en" aria-label="English">EN</a></div>
+  </div></div>
+</div>
+
 <header id="inicio">
-  <h1>Tutorial de PalaRadio</h1>
-  <p>Aprende a usar PalaRadio haciendo, desde tu primer tema hasta una hora de radio automática. Esta es la ventana del programa: haz clic en una parte para ir a su explicación.</p>
-  <div class="mapa"><img src="capturas/ventana.jpg" width="1505" height="812" alt="Ventana principal de PalaRadio con audios de muestra">
+  <h1>Tutorial de PalaRadio Player</h1>
+  <p>Aprende a usar PalaRadio Player haciendo, desde tu primer tema hasta una hora de radio automática. Esta es la ventana del programa: haz clic en una parte para ir a su explicación.</p>
+  <div class="mapa"><img src="capturas/ventana.jpg" width="1505" height="812" alt="Ventana principal de PalaRadio Player con audios de muestra">
     <a href="#ventana" style="left:0%;top:0%;width:100%;height:3.6%;padding-right:50%"><b>Barra superior</b></a>
     <a href="#manuales" style="left:0.3%;top:4%;width:24.4%;height:47.5%"><b>Repro 1 y 2</b></a>
     <a href="#auto" style="left:25%;top:4%;width:50%;height:47.5%"><b>Repro 5</b></a>
@@ -78,9 +97,9 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
 
 <section id="preparar">
   <h2>Antes de empezar: elige por dónde suena cada cosa</h2>
-  <p>PalaRadio puede mandar cada reproductor a una tarjeta de sonido distinta. Esto se hace una vez y queda guardado en el equipo.</p>
+  <p>PalaRadio Player puede mandar cada reproductor a una tarjeta de sonido distinta. Esto se hace una vez y queda guardado en el equipo.</p>
   <ol class="pasos">
-    <li>Conecta tus tarjetas de sonido y abre PalaRadio.</li>
+    <li>Conecta tus tarjetas de sonido y abre PalaRadio Player.</li>
     <li>Abajo a la izquierda, entra en la pestaña <b>Ajustes</b> y pulsa <b>Salidas</b>.</li>
     <li>En <b>A la Izquierda</b> elige el dispositivo de Repro-1 y Repro-2; en <b>A la Derecha</b>, el de Repro-3 y Repro-4; en <b>Al Centro</b>, el de Repro-5.</li>
     <li>En <b>Monitor (CUE)</b> elige la salida de tus audífonos. Por ahí se escuchan el editor de CUE y el Grabador.</li>
@@ -91,7 +110,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <p>Debajo de los botones de cada reproductor manual se lee el nombre de la tarjeta que usa. Úsalo para comprobarlo antes de salir al aire.</p>
   <div class="nota"><b>¿Tienes una sola tarjeta?</b> Elige la misma en todo. Funcionará, pero la preescucha saldrá mezclada con el aire: no uses el editor de CUE ni el Grabador mientras transmites.</div>
   <div class="nota ojo"><b>Cuidado con «Reiniciar» en Salidas.</b> Vuelve a detectar las tarjetas y para eso detiene y descarga todos los reproductores. No lo pulses al aire.</div>
-  <p>PalaRadio abre audios MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 y 3GP.</p>
+  <p>PalaRadio Player abre audios MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 y 3GP.</p>
 </section>
 
 <section id="primero">
@@ -121,7 +140,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>Solo Repro 5</td><td>Radio automática. El doble clic en una lista agrega el tema al final del Repro 5.</td></tr>
     <tr><td>Mostrar Cuñas</td><td>Muestra u oculta los nueve botones en cualquiera de los anteriores.</td></tr>
   </table></div>
-  <p>La primera vez, PalaRadio mide la pantalla y abre el espacio que se ajusta a ella; si eliges uno que no cabe bien, te lo avisa y te recomienda otro. Después recuerda el tuyo, aunque vuelve a medir si cambias de pantalla. Si ocultas un reproductor que está sonando te avisa; si aceptas, seguirá sonando sin verse. Con las cuñas ocultas, las teclas <kbd>1</kbd> a <kbd>9</kbd> no disparan nada.</p>
+  <p>La primera vez, PalaRadio Player mide la pantalla y abre el espacio que se ajusta a ella; si eliges uno que no cabe bien, te lo avisa y te recomienda otro. Después recuerda el tuyo, aunque vuelve a medir si cambias de pantalla. Si ocultas un reproductor que está sonando te avisa; si aceptas, seguirá sonando sin verse. Con las cuñas ocultas, las teclas <kbd>1</kbd> a <kbd>9</kbd> no disparan nada.</p>
   <h3>Estadísticas</h3>
   <p><b>Menú → Estadísticas</b> muestra los temas más reproducidos por semana, mes, año o entre dos fechas. Pulsa <b>Generar</b> y, si lo necesitas, <b>Exportar</b> a Excel (CSV) o texto. Solo cuentan los temas de <b>Música</b> y <b>Otros</b> de más de 2 minutos que sonaron más del 85 %.</p>
 </section>
@@ -166,7 +185,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <p>Indica el punto más fuerte de cada audio; 100 % es el máximo posible. Los que llevan <b>▼</b> están bajos y pueden oírse flojos al lado de los demás. Corrígelos en el <a href="#grabador">Grabador</a> con Normalizar. El límite se cambia en <b>Ajustes → General</b>.</p>
   <figure class="cap"><img src="capturas/general.jpg" width="648" height="402" alt="Ajustes, General"><figcaption>Ajustes → General: aquí están el idioma, Auto guardar, la Carpeta de Trabajo y el límite del Pico. La carpeta mostrada es un ejemplo.</figcaption></figure>
   <h3>Noticias que llegan solas</h3>
-  <p>Si la redacción deja los audios en una carpeta, incluso de red, PalaRadio puede vigilarla:</p>
+  <p>Si la redacción deja los audios en una carpeta, incluso de red, PalaRadio Player puede vigilarla:</p>
   <ol class="pasos">
     <li>Ve a <b>Ajustes → General → Carpeta de Trabajo</b> y elige la carpeta.</li>
     <li>Marca <b>Monitorear</b>. Debe aparecer <b>● Vigilando</b>.</li>
@@ -229,7 +248,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <li>Pulsa <b>Guardar</b>.</li>
   </ol>
   <figure class="cap"><img src="capturas/cue.jpg" width="1013" height="158" alt="Editor de CUE con tres puntos marcados"><figcaption>Tres CUE marcados. El tema empezará en el 1 (INI) y terminará en el 3 (FIN); lo oscurecido no sonará.</figcaption></figure>
-  <div class="nota ojo"><b>INI y FIN duran hasta cerrar PalaRadio.</b> Los cinco puntos sí se conservan; cuál es el inicio y cuál el final hay que elegirlo otra vez en la próxima sesión.</div>
+  <div class="nota ojo"><b>INI y FIN duran hasta cerrar PalaRadio Player.</b> Los cinco puntos sí se conservan; cuál es el inicio y cuál el final hay que elegirlo otra vez en la próxima sesión.</div>
   <p>Estos puntos actúan en los Repro 1 al 4.</p>
 </section>
 
@@ -306,7 +325,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <li>Pulsa <b>Guardar</b> y en «Tipo» elige WAV (sin pérdida) o MP3 de 128, 192 o 320 kbps.</li>
   </ol>
   <p>Si Grabar está apagado es porque ya hay un audio en el editor: pulsa <b>Cerrar</b> y podrás grabar otro.</p>
-  <div class="nota ojo"><b>La carpeta Grabaciones se vacía al salir de PalaRadio.</b> Ahí va lo que arrastras a una lista sin haberlo guardado. Todo lo que quieras conservar, guárdalo en otra carpeta.</div>
+  <div class="nota ojo"><b>La carpeta Grabaciones se vacía al salir de PalaRadio Player.</b> Ahí va lo que arrastras a una lista sin haberlo guardado. Todo lo que quieras conservar, guárdalo en otra carpeta.</div>
   <h3>Corregir un audio</h3>
   <figure class="cap"><img src="capturas/grabador.jpg" width="670" height="491" alt="Grabador con una parte seleccionada"><figcaption>Un tema abierto en el Grabador con 20 segundos seleccionados.</figcaption></figure>
 
@@ -337,11 +356,11 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <ol class="pasos">
     <li>Deja los Ajustes a tu gusto.</li>
     <li>Pulsa <b>Perfiles → Nuevo perfil…</b> y escribe tu nombre.</li>
-    <li>Cuando abras PalaRadio, elige tu perfil en la lista de al lado.</li>
+    <li>Cuando abras PalaRadio Player, elige tu perfil en la lista de al lado.</li>
   </ol>
   <p>Si cambias algo más adelante, pulsa <b>Guardar perfil</b>; si no, el cambio se pierde al salir. Las salidas de audio, los atajos y el idioma son del equipo, no del perfil.</p>
   <div class="nota"><b>El programa es una maqueta.</b> Lo que cambies en las listas durante la emisión no toca el archivo .pgl. Si quieres conservar los cambios, pulsa Programas → Guardar.</div>
-  <div class="nota"><b>Auto guardar viene apagado.</b> Actívalo en Ajustes → General. Si PalaRadio se cierra de golpe, al abrirlo te ofrecerá recuperar las listas, el Repro 5, las cuñas y el Grabador. Si sales normalmente, ese respaldo se borra.</div>
+  <div class="nota"><b>Auto guardar viene apagado.</b> Actívalo en Ajustes → General. Si PalaRadio Player se cierra de golpe, al abrirlo te ofrecerá recuperar las listas, el Repro 5, las cuñas y el Grabador. Si sales normalmente, ese respaldo se borra.</div>
 </section>
 
 <section id="ajustes">
@@ -355,7 +374,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>Play c/DClick</td><td>El doble clic en una lista carga el tema y lo pone a sonar. Cuidado al aire.</td><td>Apagado</td></tr>
   </table></div>
   <h3>Cambiar el idioma</h3>
-  <p>PalaRadio funciona en español y en inglés. Elígelo en <b>Ajustes → General → Idioma / Language</b>; cambia la próxima vez que abras PalaRadio. Tus listas, programas, cuñas y perfiles sirven igual en los dos.</p>
+  <p>PalaRadio Player funciona en español y en inglés. Elígelo en <b>Ajustes → General → Idioma / Language</b>; cambia la próxima vez que abras PalaRadio Player. Tus listas, programas, cuñas y perfiles sirven igual en los dos.</p>
 </section>
 
 <section id="practica">
@@ -368,7 +387,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   </ol>
   <h3>Quince minutos antes</h3>
   <ol class="pasos">
-    <li>Abre PalaRadio, elige tu perfil y abre el programa y las cuñas. Al abrir el programa, PalaRadio pregunta si deseas eliminar los temas actuales: <b>Sí</b> empieza limpio, <b>No</b> los suma.</li>
+    <li>Abre PalaRadio Player, elige tu perfil y abre el programa y las cuñas. Al abrir el programa, PalaRadio Player pregunta si deseas eliminar los temas actuales: <b>Sí</b> empieza limpio, <b>No</b> los suma.</li>
     <li>Comprueba la salida escrita bajo cada reproductor.</li>
     <li>Activa Auto guardar si tu perfil no lo tiene.</li>
     <li>Arma el bloque musical en el Repro 5. Pon en <b>Auto-Stop</b> el tema que va después de cada intervención del locutor.</li>
@@ -391,11 +410,11 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>Doble clic y no carga nada</td><td>Los cuatro reproductores están ocupados. Libera uno con la papelera.</td></tr>
     <tr><td>Play no responde</td><td>Seguramente está en pausa: pulsa Pausa otra vez.</td></tr>
     <tr><td>El Repro 5 se detuvo</td><td>Mira el primer tema: puede ser Auto-Stop, tener horario o estar en rojo. Pulsa Play o quítalo.</td></tr>
-    <tr><td>Un tema en rojo en el Repro 5</td><td>No se puede leer ahora, casi siempre por la red. PalaRadio lo sigue intentando; si llega a él sin lograrlo, se detiene y decides tú.</td></tr>
-    <tr><td>Se desconectó una tarjeta al aire</td><td>El tema queda detenido en su punto y sigue solo cuando la tarjeta vuelve. Si hay otro reproductor libre con otra tarjeta, PalaRadio te propone pasarlo allí; no lo hace sin tu permiso.</td></tr>
+    <tr><td>Un tema en rojo en el Repro 5</td><td>No se puede leer ahora, casi siempre por la red. PalaRadio Player lo sigue intentando; si llega a él sin lograrlo, se detiene y decides tú.</td></tr>
+    <tr><td>Se desconectó una tarjeta al aire</td><td>El tema queda detenido en su punto y sigue solo cuando la tarjeta vuelve. Si hay otro reproductor libre con otra tarjeta, PalaRadio Player te propone pasarlo allí; no lo hace sin tu permiso.</td></tr>
     <tr><td>Avisa «Falta una salida de audio» al abrir</td><td>No encontró tu tarjeta y usa la de Windows. Conéctala y vuelve a elegirla en Ajustes → Salidas.</td></tr>
-    <tr><td>«PalaRadio ya está abierto»</td><td>Solo se puede abrir una vez. Búscalo en la barra de tareas.</td></tr>
-    <tr><td>«PalaRadio ha caducado»</td><td>Esta es una versión de prueba y tiene una fecha límite de uso. Cuando llega, hace falta instalar una versión nueva.</td></tr>
+    <tr><td>«PalaRadio Player ya está abierto»</td><td>Solo se puede abrir una vez. Búscalo en la barra de tareas.</td></tr>
+    <tr><td>«PalaRadio Player ha caducado»</td><td>Esta es una versión de prueba y tiene una fecha límite de uso. Cuando llega, hace falta instalar una versión nueva.</td></tr>
   </table></div>
 </section>
 
@@ -420,6 +439,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   </table></div>
 </section>
 
-<footer><p>Tutorial de PalaRadio 1.0, versión de prueba. Edición gratuita, solo para uso personal y no comercial. Para tenerlo en papel o en PDF, imprime esta página con Ctrl+P.</p></footer>
+<footer><p>Tutorial de PalaRadio Player 1.0, versión de prueba. Edición gratuita, solo para uso personal y no comercial. Para tenerlo en papel o en PDF, imprime esta página con Ctrl+P.</p></footer>
+<script src="../cabecera.js"></script>
 </body>
 </html>

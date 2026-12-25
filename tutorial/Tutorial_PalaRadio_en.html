@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PalaRadio Tutorial</title>
-<meta name="claude:search" content="Step-by-step tutorial for PalaRadio, a playout program for radio. It starts with a map of the window and continues with hands-on practice: first track on air, automatic playlist, carts, CUE, recorder, settings, shortcuts and troubleshooting. User manual, operator guide.">
+<title>PalaRadio Player Tutorial</title>
+<meta name="claude:search" content="Step-by-step tutorial for PalaRadio Player, a playout program for radio. It starts with a map of the window and continues with hands-on practice: first track on air, automatic playlist, carts, CUE, recorder, settings, shortcuts and troubleshooting. User manual, operator guide.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f13);--ink:light-dark(#14181f,#f1f3f6);--sub:light-dark(#4a5361,#b9c0cb);--line:light-dark(#d5dae1,#2f3642);--teal:light-dark(#0b7d70,#2dd4bf);--mist:light-dark(#e6f6f3,#123b37);--warn:light-dark(#fff3d1,#3a2e0c);--key:light-dark(#f1f3f6,#1d222b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* Siempre oscuro, como el programa, sin depender del tema de Windows o del navegador. En papel, claro */
 @media print{:root[data-theme]{color-scheme:light}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Arial,sans-serif;overflow-x:clip}
 header,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 header{background:#14171d;color:#f5f6f8}
@@ -27,7 +27,7 @@ li{margin-block:6px}
 ol.pasos>li::marker{font-weight:700;color:var(--teal)}
 a{color:var(--teal)}
 header p{color:#d4d9e1;max-width:70ch;margin-inline:auto;margin-left:max(0px,calc((100% - 1080px)/2))}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
+nav{position:sticky;top:65px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:6px max(5vw,16px)}
 nav a{flex:none;padding:9px 10px;text-decoration:none;font-size:16px;border-radius:6px}
 nav a:hover{background:var(--mist)}
 a:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
@@ -54,13 +54,32 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
 @media(max-width:600px){body{font-size:16px}.mapa b{font-size:11px;padding:1px 4px}table{font-size:14px}}
 @media print{:root{color-scheme:light}nav{display:none}body{font-size:11pt}section{padding:14px 0}header{background:none;color:#000;padding:0}header p{color:#000}h2,h3{break-after:avoid}figure,.nota,tr{break-inside:avoid}.mapa b{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="../cabecera.css">
 </head>
 <body>
 
+<div class="sitio" role="banner">
+  <div class="fila"><div>
+    <a class="marca" href="../en/"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
+    <nav aria-label="PalaRadio">
+      <details class="menu"><summary>Products</summary>
+        <!-- Un enlace por producto -->
+        <div class="opciones">
+          <a href="../en/player/"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+        </div>
+      </details>
+      <a class="resto" href="../en/#proyecto">The project</a>
+      <a class="resto" href="../en/#contacto">Contact</a>
+    </nav>
+    <div class="idioma"><a href="Tutorial_PalaRadio.html" hreflang="es" lang="es" aria-label="Español">ES</a><span aria-current="true">EN</span></div>
+  </div></div>
+</div>
+
 <header id="inicio">
-  <h1>PalaRadio Tutorial</h1>
-  <p>Learn PalaRadio by doing, from your first track to an hour of automated radio. This is the program window: click any part to jump to its explanation.</p>
-  <div class="mapa"><img src="capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio main window with sample audio">
+  <h1>PalaRadio Player Tutorial</h1>
+  <p>Learn PalaRadio Player by doing, from your first track to an hour of automated radio. This is the program window: click any part to jump to its explanation.</p>
+  <div class="mapa"><img src="capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio Player main window with sample audio">
     <a href="#ventana" style="left:0%;top:0%;width:100%;height:3.6%;padding-right:50%"><b>Top bar</b></a>
     <a href="#manuales" style="left:0.3%;top:4%;width:24.4%;height:47.5%"><b>Players 1 and 2</b></a>
     <a href="#auto" style="left:25%;top:4%;width:50%;height:47.5%"><b>Player 5</b></a>
@@ -78,9 +97,9 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
 
 <section id="preparar">
   <h2>Before you start: choose where each thing plays</h2>
-  <p>PalaRadio can send each player to a different sound card. You do this once and it is remembered on this computer.</p>
+  <p>PalaRadio Player can send each player to a different sound card. You do this once and it is remembered on this computer.</p>
   <ol class="pasos">
-    <li>Connect your sound cards and open PalaRadio.</li>
+    <li>Connect your sound cards and open PalaRadio Player.</li>
     <li>At the bottom left, open the <b>Settings</b> tab and click <b>Outputs</b>.</li>
     <li>Under <b>On the Left</b> choose the device for Players 1 and 2; under <b>On the Right</b>, the one for Players 3 and 4; under <b>In the Center</b>, the one for Player 5.</li>
     <li>Under <b>Monitor (CUE)</b> choose the output your headphones use. The CUE editor and the Recorder play through it.</li>
@@ -91,7 +110,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <p>Under the buttons of each manual player you can read the name of the card it uses. Check it before you go on air.</p>
   <div class="nota"><b>Only one sound card?</b> Choose the same one everywhere. It will work, but previews will be mixed into the broadcast: do not use the CUE editor or the Recorder while you are on air.</div>
   <div class="nota ojo"><b>Careful with “Restart” in Outputs.</b> It detects the cards again, and to do so it stops and unloads every player. Do not click it on air.</div>
-  <p>PalaRadio opens MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 and 3GP audio.</p>
+  <p>PalaRadio Player opens MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 and 3GP audio.</p>
 </section>
 
 <section id="primero">
@@ -121,7 +140,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>Player 5 only</td><td>Automated radio. Double-clicking in a list adds the track to the end of Player 5.</td></tr>
     <tr><td>Show Carts</td><td>Shows or hides the nine buttons in any of the above.</td></tr>
   </table></div>
-  <p>The first time, PalaRadio measures the screen and opens the workspace that suits it; if you choose one that does not fit well, it tells you and recommends another. After that it remembers yours, though it measures again if you change screens. If you hide a player that is playing it warns you; if you accept, it keeps playing out of sight. With the carts hidden, keys <kbd>1</kbd> to <kbd>9</kbd> fire nothing.</p>
+  <p>The first time, PalaRadio Player measures the screen and opens the workspace that suits it; if you choose one that does not fit well, it tells you and recommends another. After that it remembers yours, though it measures again if you change screens. If you hide a player that is playing it warns you; if you accept, it keeps playing out of sight. With the carts hidden, keys <kbd>1</kbd> to <kbd>9</kbd> fire nothing.</p>
   <h3>Statistics</h3>
   <p><b>Menu → Statistics</b> shows the most played tracks by week, month, year or between two dates. Click <b>Generate</b> and, if you need it, <b>Export</b> to Excel (CSV) or text. Only tracks from <b>Music</b> and <b>Other</b> longer than 2 minutes that played for more than 85 % are counted.</p>
 </section>
@@ -166,7 +185,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <p>It shows the loudest point of each audio file; 100 % is the maximum possible. Those marked <b>▼</b> are low and may sound weak next to the rest. Fix them in the <a href="#grabador">Recorder</a> with Normalize. The threshold is changed in <b>Settings → General</b>.</p>
   <figure class="cap"><img src="capturas/en/general.jpg" width="648" height="402" alt="Settings, General"><figcaption>Settings → General: here you will find the language, Autosave, the Work Folder and the Peak threshold. The folder shown is an example.</figcaption></figure>
   <h3>News that arrives on its own</h3>
-  <p>If the newsroom leaves its audio in a folder, even a network one, PalaRadio can watch it:</p>
+  <p>If the newsroom leaves its audio in a folder, even a network one, PalaRadio Player can watch it:</p>
   <ol class="pasos">
     <li>Go to <b>Settings → General → Work Folder</b> and choose the folder.</li>
     <li>Turn on <b>Monitor</b>. <b>● Watching</b> should appear.</li>
@@ -229,7 +248,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <li>Click <b>Save</b>.</li>
   </ol>
   <figure class="cap"><img src="capturas/en/cue.jpg" width="1020" height="158" alt="CUE editor with three points set"><figcaption>Three CUEs set. The track will start at 1 (IN) and end at 3 (OUT); the dark part will not play.</figcaption></figure>
-  <div class="nota ojo"><b>IN and OUT last until you close PalaRadio.</b> The five points are kept; which one is the start and which one the end has to be chosen again in the next session.</div>
+  <div class="nota ojo"><b>IN and OUT last until you close PalaRadio Player.</b> The five points are kept; which one is the start and which one the end has to be chosen again in the next session.</div>
   <p>These points work in Players 1 to 4.</p>
 </section>
 
@@ -306,7 +325,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <li>Click <b>Save</b> and under “Save as type” choose WAV (lossless) or MP3 at 128, 192 or 320 kbps.</li>
   </ol>
   <p>If Record is disabled, there is already audio in the editor: click <b>Close</b> and you will be able to record again.</p>
-  <div class="nota ojo"><b>The Grabaciones (recordings) folder is emptied when you exit PalaRadio.</b> Anything you drag to a list without saving it first goes there. Save whatever you want to keep in another folder.</div>
+  <div class="nota ojo"><b>The Grabaciones (recordings) folder is emptied when you exit PalaRadio Player.</b> Anything you drag to a list without saving it first goes there. Save whatever you want to keep in another folder.</div>
   <h3>Fixing an audio file</h3>
   <figure class="cap"><img src="capturas/en/grabador.jpg" width="667" height="487" alt="Recorder with a section selected"><figcaption>A track open in the Recorder with 20 seconds selected.</figcaption></figure>
 
@@ -337,11 +356,11 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   <ol class="pasos">
     <li>Set up Settings the way you like.</li>
     <li>Click <b>Profiles → New profile…</b> and type your name.</li>
-    <li>When you open PalaRadio, choose your profile in the list next to it.</li>
+    <li>When you open PalaRadio Player, choose your profile in the list next to it.</li>
   </ol>
   <p>If you change something later, click <b>Save profile</b>; otherwise the change is lost when you exit. The audio outputs, the shortcuts and the language belong to the computer, not to the profile.</p>
   <div class="nota"><b>The program is a template.</b> What you change in the lists while on air does not touch the .pgl file. If you want to keep the changes, click Programs → Save.</div>
-  <div class="nota"><b>Autosave is off by default.</b> Turn it on in Settings → General. If PalaRadio closes unexpectedly, the next time you open it, it will offer to recover the lists, Player 5, the carts and the Recorder. If you exit normally, that backup is deleted.</div>
+  <div class="nota"><b>Autosave is off by default.</b> Turn it on in Settings → General. If PalaRadio Player closes unexpectedly, the next time you open it, it will offer to recover the lists, Player 5, the carts and the Recorder. If you exit normally, that backup is deleted.</div>
 </section>
 
 <section id="ajustes">
@@ -355,7 +374,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>Play on dbl-click</td><td>Double-clicking in a list loads the track and starts playing it. Careful on air.</td><td>Off</td></tr>
   </table></div>
   <h3>Changing the language</h3>
-  <p>PalaRadio works in English and in Spanish. Choose one in <b>Settings → General → Idioma / Language</b>; it changes the next time you open PalaRadio. Your lists, programs, carts and profiles work the same in both.</p>
+  <p>PalaRadio Player works in English and in Spanish. Choose one in <b>Settings → General → Idioma / Language</b>; it changes the next time you open PalaRadio Player. Your lists, programs, carts and profiles work the same in both.</p>
 </section>
 
 <section id="practica">
@@ -368,7 +387,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   </ol>
   <h3>Fifteen minutes before</h3>
   <ol class="pasos">
-    <li>Open PalaRadio, choose your profile and open the program and the carts. When you open the program, PalaRadio asks whether to remove the current tracks: <b>Yes</b> starts clean, <b>No</b> adds to them.</li>
+    <li>Open PalaRadio Player, choose your profile and open the program and the carts. When you open the program, PalaRadio Player asks whether to remove the current tracks: <b>Yes</b> starts clean, <b>No</b> adds to them.</li>
     <li>Check the output written under each player.</li>
     <li>Turn on Autosave if your profile does not have it.</li>
     <li>Build the music block in Player 5. Set to <b>Auto-Stop</b> the track that follows each time the presenter speaks.</li>
@@ -391,11 +410,11 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
     <tr><td>You double-click and nothing loads</td><td>All four players are busy. Clear one with the trash can.</td></tr>
     <tr><td>Play does not respond</td><td>It is probably paused: click Pause again.</td></tr>
     <tr><td>Player 5 stopped</td><td>Look at the first track: it may be Auto-Stop, have a time or be in red. Press Play or remove it.</td></tr>
-    <tr><td>A track in red in Player 5</td><td>It cannot be read right now, almost always because of the network. PalaRadio keeps trying; if it gets there without success, it stops and you decide.</td></tr>
-    <tr><td>A card was disconnected on air</td><td>The track stays stopped where it was and carries on by itself when the card comes back. If there is another free player with a different card, PalaRadio offers to move the track there; it does not do it without your permission.</td></tr>
+    <tr><td>A track in red in Player 5</td><td>It cannot be read right now, almost always because of the network. PalaRadio Player keeps trying; if it gets there without success, it stops and you decide.</td></tr>
+    <tr><td>A card was disconnected on air</td><td>The track stays stopped where it was and carries on by itself when the card comes back. If there is another free player with a different card, PalaRadio Player offers to move the track there; it does not do it without your permission.</td></tr>
     <tr><td>“An audio output is missing” when opening</td><td>It did not find your card and is using the Windows one. Connect it and choose it again in Settings → Outputs.</td></tr>
-    <tr><td>“PalaRadio is already open”</td><td>It can only be opened once. Look for it in the taskbar.</td></tr>
-    <tr><td>“PalaRadio has expired”</td><td>This is a trial version with a limited period of use. When it ends, you need to install a new version.</td></tr>
+    <tr><td>“PalaRadio Player is already open”</td><td>It can only be opened once. Look for it in the taskbar.</td></tr>
+    <tr><td>“PalaRadio Player has expired”</td><td>This is a trial version with a limited period of use. When it ends, you need to install a new version.</td></tr>
   </table></div>
 </section>
 
@@ -420,6 +439,7 @@ figcaption{font-size:16px;color:var(--sub);margin-top:6px}
   </table></div>
 </section>
 
-<footer><p>PalaRadio 1.0 Tutorial, trial version. Free edition, for personal and non-commercial use only. To have it on paper or as a PDF, print this page with Ctrl+P.</p></footer>
+<footer><p>PalaRadio Player 1.0 Tutorial, trial version. Free edition, for personal and non-commercial use only. To have it on paper or as a PDF, print this page with Ctrl+P.</p></footer>
+<script src="../cabecera.js"></script>
 </body>
 </html>
