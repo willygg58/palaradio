@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PalaRadio: products for making radio</title>
-<meta name="description" content="PalaRadio is a project of products for making radio. It includes PalaRadio Player, a free playout program for Windows, for personal and non-commercial use.">
+<meta name="description" content="PalaRadio is a project of products for making radio. It includes PalaRadio Player, for going on air, and PalaRadio Production, for preparing what will play. Free for Windows, for personal and non-commercial use.">
 <link rel="canonical" href="https://palaradio.com/en/">
 <link rel="alternate" hreflang="es" href="https://palaradio.com/">
 <link rel="alternate" hreflang="en" href="https://palaradio.com/en/">
@@ -26,9 +26,10 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
     <a class="marca" href="#inicio"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
     <nav aria-label="PalaRadio">
       <details class="menu"><summary>Products</summary>
-        <!-- Un enlace por producto -->
+        <!-- Un enlace por producto, el mismo en todas las páginas -->
         <div class="opciones">
-          <a href="player/"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+          <a class="player" href="player/"><img src="../iconos/player.png" alt="" width="40" height="40"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+          <a class="produccion" href="produccion/"><img src="../iconos/produccion.png" alt="" width="40" height="40"><b>PalaRadio <span>Production</span></b><small>Prepares the packages that go on air</small></a>
         </div>
       </details>
       <a class="resto" href="#proyecto">The project</a>
@@ -46,14 +47,25 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
 
 <!-- Un <article class="ficha"> por producto -->
 <section class="productos" id="productos" aria-label="Products"><div class="centro">
-  <article class="ficha">
-    <div class="foto"><img src="../tutorial/capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio Player window: four players at the sides and the automatic playlist in the center"></div>
+  <article class="ficha player">
+    <div class="foto"><img src="../tutorial/capturas/en/ventana.jpg" width="1505" height="811" alt="PalaRadio Player window: four players at the sides and the automatic playlist in the center"></div>
     <div class="datos">
-      <h2>PalaRadio <span>Player</span></h2>
-      <p>The player for going on air: music by hand or in an automatic playlist, carts at the press of a key, lists by category and a recorder for your voice.</p>
+      <h2><img src="../iconos/player.png" alt="" width="56" height="56"><div>PalaRadio <span>Player</span></div></h2>
+      <p>The player for going on air: music by hand or in an automatic playlist, carts at the press of a key, lists by category, a recorder and a multitrack editor.</p>
       <div class="acciones">
         <a class="boton" href="player/">See PalaRadio Player</a>
         <a class="boton linea" href="../tutorial/Tutorial_PalaRadio_en.html">See the tutorial</a>
+      </div>
+      <p class="nota">Free for Windows 10 and 11. Personal and non-commercial use. In English and Spanish.</p>
+    </div>
+  </article>
+  <article class="ficha produccion">
+    <div class="foto"><img src="../produccion/capturas/en/produccion.jpg" width="1484" height="741" alt="PalaRadio Production window: the explorer on the left and a package of eight audio files with their time, category and type"></div>
+    <div class="datos">
+      <h2><img src="../iconos/produccion.png" alt="" width="56" height="56"><div>PalaRadio <span>Production</span></div></h2>
+      <p>Prepare a package of audio files with its air time and PalaRadio Player loads it by itself, even on another computer.</p>
+      <div class="acciones">
+        <a class="boton" href="produccion/">See PalaRadio Production</a>
       </div>
       <p class="nota">Free for Windows 10 and 11. Personal and non-commercial use. In English and Spanish.</p>
     </div>
@@ -64,7 +76,7 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
   <h2>A growing project</h2>
   <div class="suave">
     <p style="margin-top:0">PalaRadio began with a player for running a radio show from start to finish in a single window.</p>
-    <p>Now it is a wider project. When there is a new product, you will find it on this page with its download and its help.</p>
+    <p>Now there are two: one prepares and the other goes on air. When there is another product, you will find it on this page with its download and its help.</p>
   </div>
 </div></section>
 
@@ -79,7 +91,7 @@ if (['#descargar', '#funciones', '#teclado', '#ayuda'].includes(location.hash)) 
 
 <footer><div class="centro">
   <a class="marca" href="#inicio" style="color:#fff;margin:0"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
-  <p>© 2026 PalaRadio. PalaRadio Player uses <a href="https://www.un4seen.com/">BASS</a>, by Un4seen Developments, and BASS.NET, by radio42.</p>
+  <p>© 2026 PalaRadio. PalaRadio Player and PalaRadio Production use <a href="https://www.un4seen.com/">BASS</a>, by Un4seen Developments, and BASS.NET, by radio42.</p>
   <p>Contact: <a href="mailto:wg.palaradio@gmail.com">wg.palaradio@gmail.com</a></p>
 </div></footer>
 

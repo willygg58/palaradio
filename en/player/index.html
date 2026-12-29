@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PalaRadio Player: radio playout software for Windows</title>
-<meta name="description" content="PalaRadio Player is a free program for running a radio station on Windows: five players, automatic playlist, 45 carts, lists by category and a recorder. For personal and non-commercial use.">
+<meta name="description" content="PalaRadio Player is a free program for running a radio station on Windows: five players, automatic playlist, 45 carts, lists by category, a recorder and a multitrack editor. For personal and non-commercial use.">
 <link rel="canonical" href="https://palaradio.com/en/player/">
 <link rel="alternate" hreflang="es" href="https://palaradio.com/player/">
 <link rel="alternate" hreflang="en" href="https://palaradio.com/en/player/">
-<link rel="icon" href="../../favicon.ico">
+<link rel="icon" href="../../iconos/player.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
 <link rel="stylesheet" href="../../estilo.css">
 <link rel="stylesheet" href="../../cabecera.css">
 </head>
-<body>
-
+<body class="player">
 
 <div class="sitio" role="banner">
   <div class="fila"><div>
     <a class="marca" href="../"><img src="../../icono.png" alt="" width="34" height="34">PalaRadio</a>
     <nav aria-label="PalaRadio">
       <details class="menu"><summary>Products</summary>
-        <!-- Un enlace por producto -->
+        <!-- Un enlace por producto, el mismo en todas las páginas -->
         <div class="opciones">
-          <a href="../player/"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+          <a class="player" href="../player/"><img src="../../iconos/player.png" alt="" width="40" height="40"><b>PalaRadio <span>Player</span></b><small>The player for going on air</small></a>
+          <a class="produccion" href="../produccion/"><img src="../../iconos/produccion.png" alt="" width="40" height="40"><b>PalaRadio <span>Production</span></b><small>Prepares the packages that go on air</small></a>
         </div>
       </details>
       <a class="resto" href="../#proyecto">The project</a>
@@ -34,7 +34,7 @@
     <div class="idioma"><a href="../../player/" hreflang="es" lang="es" aria-label="Español">ES</a><span aria-current="true">EN</span></div>
   </div></div>
   <div class="fila"><div>
-    <a class="producto" href="#inicio">PalaRadio <span>Player</span></a>
+    <a class="producto player" href="#inicio"><img src="../../iconos/player.png" alt="" width="28" height="28"><div>PalaRadio <span>Player</span></div></a>
     <nav aria-label="Sections">
       <a href="#funciones">Features</a>
       <a href="#teclado">Keyboard</a>
@@ -57,7 +57,7 @@
       <p class="nota">For Windows 10 and 11. Personal and non-commercial use.</p>
     </div>
   </div>
-  <div class="captura"><img src="../../tutorial/capturas/en/ventana.jpg" width="1505" height="812" alt="PalaRadio Player window: four players at the sides, the automatic playlist in the center, and the settings, carts and lists at the bottom"></div>
+  <div class="captura"><img src="../../tutorial/capturas/en/ventana.jpg" width="1505" height="811" alt="PalaRadio Player window: four players at the sides, the automatic playlist in the center, and the settings, carts and lists at the bottom"></div>
 </div></section>
 
 <section class="banda" id="funciones"><div class="centro par">
@@ -70,14 +70,14 @@
       <dt>At an exact time</dt><dd>The 12:00 newscast starts at 12:00, even if there are tracks left before it.</dd>
     </dl>
   </div>
-  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/repro5.jpg" width="961" height="488" alt="Player 5 with the mix line at the top and four tracks in the list"></div>
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/repro5.jpg" width="964" height="490" alt="Player 5 with the mix line at the top and four tracks in the list"></div>
 </div></section>
 
 <section class="banda gris"><div class="centro par inverso">
-  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/listas.jpg" width="1005" height="489" alt="Music list next to the Auxiliary List"></div>
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/listas.jpg" width="1008" height="484" alt="Music list next to the Auxiliary List"></div>
   <div>
     <h2>All your material, in order</h2>
-    <p class="suave">Ten lists by category: music, ads, jingles, bumpers, news and more. Drag a track to a player and you are ready.</p>
+    <p class="suave">Ten lists by category, with music, ads, jingles, bumpers, news and more, plus four that you name yourself. Drag a track to a player and you are ready.</p>
     <p class="suave">The Peak column points out the files that will sound weak, and the speaker button lets you hear any of them in your headphones before they go on air.</p>
   </div>
 </div></section>
@@ -85,9 +85,43 @@
 <section class="banda"><div class="centro par">
   <div>
     <h2>Record and fix it right there</h2>
-    <p class="suave">Record a voice, remove the mistake, soften the ending and raise the volume. Then drag it to a list, or save it as WAV or MP3.</p>
+    <p class="suave">Record a voice, remove the mistake, soften the ending and raise the volume. Then drag it to a list, or save it as WAV or MP3. It takes audio of up to three hours and works on disk, so it does not get in the way of what is on air.</p>
   </div>
-  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/grabador.jpg" width="667" height="487" alt="Recorder with a section of the audio selected"></div>
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/grabador.jpg" width="670" height="484" alt="Recorder with a section of the audio selected"></div>
+</div></section>
+
+<section class="banda gris"><div class="centro par inverso">
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/multipista.jpg" width="670" height="484" alt="Multitrack tab with three audio tracks"></div>
+  <div>
+    <h2>Build your spot on three tracks</h2>
+    <p class="suave">In the Multitrack tab you lay your voice over the music, set where each audio comes in and mix it all down. The result goes to the Recorder and from there to your lists.</p>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro par">
+  <div>
+    <h2>The window, your way</h2>
+    <p class="suave">There are six workspaces: all five players at once, just the playlist, or the four manual players, each with its own list. Switch with Ctrl+F1 to Ctrl+F6.</p>
+    <p class="suave">You can hide the lists you do not use, and what you prefer is stored in your profile.</p>
+  </div>
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/solo1a4.jpg" width="1505" height="811" alt="Workspace with players 1 to 4, each with its own list"></div>
+</div></section>
+
+<section class="banda gris"><div class="centro par inverso">
+  <div class="foto"><img loading="lazy" src="../../player/capturas/en/ecualizador.jpg" width="670" height="484" alt="Equalizer tab, with low, mid, high and echo for each player"></div>
+  <div>
+    <h2>An even sound</h2>
+    <p class="suave">Each player and the carts have their own equalizer and echo. And with “Normalize on playback”, weak tracks come up to the level of the rest without touching the file.</p>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro par">
+  <div>
+    <h2>Packages that arrive ready</h2>
+    <p class="suave">With <a href="../produccion/">PalaRadio Production</a>, someone else prepares a package of audio files on their computer. PalaRadio Player loads it into Player 5 before its time and lets you know.</p>
+    <div class="acciones"><a class="boton linea" href="../produccion/">See PalaRadio Production</a></div>
+  </div>
+  <div class="foto"><img loading="lazy" src="../../tutorial/capturas/en/repro5_paquete.jpg" width="964" height="490" alt="Player 5 with a package of eight audio files, between purple rows"></div>
 </div></section>
 
 <section class="banda gris" id="teclado"><div class="centro">
@@ -107,25 +141,27 @@
   <h2>Built for the unexpected</h2>
   <div class="mas">
     <div><h3>Several sound cards</h3><p>Each player can use a different one, and your headphones another.</p></div>
-    <div><h3>If a card drops out</h3><p>The track stops where it is and carries on when the card comes back. You can also move it to another player.</p></div>
+    <div><h3>If a card drops out</h3><p>The track stops where it is and carries on when the card comes back. You can also move it to another player, or restart just that card.</p></div>
     <div><h3>If the program closes</h3><p>With Autosave on, it offers to recover the lists, the playlist and the carts.</p></div>
     <div><h3>Five CUE points</h3><p>Mark the chorus or skip the intro, and start right there with one button.</p></div>
+    <div><h3>Your voice, right on time</h3><p>Mark where the singing starts and drop your voice on the waveform: it ends at that point.</p></div>
+    <div><h3>Mixes to your taste</h3><p>On the waveform you choose where a track fades, how long it takes and when the next one comes in.</p></div>
     <div><h3>News that arrives on its own</h3><p>PalaRadio Player watches a folder and adds each new audio file to the list.</p></div>
     <div><h3>Most played</h3><p>Statistics by week, month or year, which you can export to Excel.</p></div>
+    <div><h3>All about a track</h3><p>Its cover, metadata, CUE points and where the file is, with a right-click.</p></div>
   </div>
 </div></section>
 
 <section class="banda descarga" id="descargar"><div class="centro">
-  <h2>Download PalaRadio Player 1.1.0</h2>
-  <p>It is free and takes about 4 MB. It comes in English and Spanish: you pick the language when you install it. Choose the installer for your Windows.</p>
+  <h2>Download PalaRadio Player 1.2.0</h2>
+  <p>It is free and takes about 5 MB. It comes in English and Spanish: you pick the language when you install it. Choose the installer for your Windows.</p>
   <div class="versiones">
-    <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-instalador="Win11" href="#descargar">Download for Windows 11</a></div>
-    <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-instalador="Win10" href="#descargar">Download for Windows 10</a></div>
+    <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-producto="player" data-instalador="Win11" href="#descargar">Download for Windows 11</a></div>
+    <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Screen of 1270 × 760 or larger</li><li>An audio output</li></ul><a class="boton" data-producto="player" data-instalador="Win10" href="#descargar">Download for Windows 10</a></div>
   </div>
   <p class="cuenta" id="cuenta" hidden></p>
   <p><strong>Free edition, for personal and non-commercial use only.</strong> It may not be sold or used to earn income.</p>
   <p>This is a trial version with a limited period of use. When it ends, the program will ask for an update.</p>
-  <p>It used to be called just PalaRadio, and version 1.1.0 still shows that name when you install and open it.</p>
 </div></section>
 
 <section class="banda" id="ayuda"><div class="centro ayuda">
@@ -136,6 +172,7 @@
   </div>
   <div>
     <details open><summary>What do I do if Windows shows a warning when installing?</summary><p>You may see “Windows protected your PC”, because the program is new and not widely known yet. Check that you downloaded it from this page, click “More info” and then “Run anyway”.</p></details>
+    <details><summary>I already have an earlier version. How do I update it?</summary><p>Close PalaRadio and install the new one on top, without uninstalling the one you have. Your settings, profiles and programs are kept.</p></details>
     <details><summary>How do I know which Windows I have?</summary><p>Press the Windows key + R, type winver and press Enter. The installer also checks it and tells you if you picked the wrong one.</p></details>
     <details><summary>Which audio files does it open?</summary><p>MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 and 3GP.</p></details>
     <details><summary>Do I need more than one sound card?</summary><p>No, it works with one. But whatever you listen to through the monitor will be mixed into the broadcast. With two you can prepare tracks in your headphones while you are on air.</p></details>

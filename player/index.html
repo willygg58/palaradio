@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PalaRadio Player: software de radio para Windows</title>
-<meta name="description" content="PalaRadio Player es un programa gratuito para hacer radio en Windows: cinco reproductores, playlist automática, 45 cuñas, listas por categoría y grabador. Para uso personal y no comercial.">
+<meta name="description" content="PalaRadio Player es un programa gratuito para hacer radio en Windows: cinco reproductores, playlist automática, 45 cuñas, listas por categoría, grabador y multipista. Para uso personal y no comercial.">
 <link rel="canonical" href="https://palaradio.com/player/">
 <link rel="alternate" hreflang="es" href="https://palaradio.com/player/">
 <link rel="alternate" hreflang="en" href="https://palaradio.com/en/player/">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../iconos/player.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap">
 <link rel="stylesheet" href="../estilo.css">
 <link rel="stylesheet" href="../cabecera.css">
 </head>
-<body>
-
+<body class="player">
 
 <div class="sitio" role="banner">
   <div class="fila"><div>
     <a class="marca" href="../"><img src="../icono.png" alt="" width="34" height="34">PalaRadio</a>
     <nav aria-label="PalaRadio">
       <details class="menu"><summary>Productos</summary>
-        <!-- Un enlace por producto -->
+        <!-- Un enlace por producto, el mismo en todas las páginas -->
         <div class="opciones">
-          <a href="../player/"><b>PalaRadio <span>Player</span></b><small>El reproductor para salir al aire</small></a>
+          <a class="player" href="../player/"><img src="../iconos/player.png" alt="" width="40" height="40"><b>PalaRadio <span>Player</span></b><small>El reproductor para salir al aire</small></a>
+          <a class="produccion" href="../produccion/"><img src="../iconos/produccion.png" alt="" width="40" height="40"><b>PalaRadio <span>Producción</span></b><small>Prepara los paquetes que salen al aire</small></a>
         </div>
       </details>
       <a class="resto" href="../#proyecto">El proyecto</a>
@@ -34,7 +34,7 @@
     <div class="idioma"><span aria-current="true">ES</span><a href="../en/player/" hreflang="en" lang="en" aria-label="English">EN</a></div>
   </div></div>
   <div class="fila"><div>
-    <a class="producto" href="#inicio">PalaRadio <span>Player</span></a>
+    <a class="producto player" href="#inicio"><img src="../iconos/player.png" alt="" width="28" height="28"><div>PalaRadio <span>Player</span></div></a>
     <nav aria-label="Secciones">
       <a href="#funciones">Funciones</a>
       <a href="#teclado">Teclado</a>
@@ -57,7 +57,7 @@
       <p class="nota">Para Windows 10 y 11. Uso personal y no comercial.</p>
     </div>
   </div>
-  <div class="captura"><img src="../tutorial/capturas/ventana.jpg" width="1505" height="812" alt="Ventana de PalaRadio Player: cuatro reproductores a los lados, la playlist automática en el centro, y abajo los ajustes, las cuñas y las listas"></div>
+  <div class="captura"><img src="../tutorial/capturas/ventana.jpg" width="1505" height="811" alt="Ventana de PalaRadio Player: cuatro reproductores a los lados, la playlist automática en el centro, y abajo los ajustes, las cuñas y las listas"></div>
 </div></section>
 
 <section class="banda" id="funciones"><div class="centro par">
@@ -70,14 +70,14 @@
       <dt>A una hora exacta</dt><dd>El noticiero de las 12:00 entra a las 12:00, aunque falten temas por delante.</dd>
     </dl>
   </div>
-  <div class="foto"><img loading="lazy" src="../tutorial/capturas/repro5.jpg" width="959" height="480" alt="Repro 5 con la línea de mezcla arriba y cuatro temas en la lista"></div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/repro5.jpg" width="964" height="490" alt="Repro 5 con la línea de mezcla arriba y cuatro temas en la lista"></div>
 </div></section>
 
 <section class="banda gris"><div class="centro par inverso">
-  <div class="foto"><img loading="lazy" src="../tutorial/capturas/listas.jpg" width="1005" height="493" alt="Lista Música junto a la Lista Auxiliar"></div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/listas.jpg" width="1008" height="484" alt="Lista Música junto a la Lista Auxiliar"></div>
   <div>
     <h2>Todo tu material, ordenado</h2>
-    <p class="suave">Diez listas por categoría: música, anuncios, jingles, cortinas, noticias y más. Arrastra un tema a un reproductor y listo.</p>
+    <p class="suave">Diez listas por categoría, con música, anuncios, jingles, cortinas, noticias y más, y otras cuatro a las que pones nombre. Arrastra un tema a un reproductor y listo.</p>
     <p class="suave">La columna Pico señala los audios que sonarán flojos, y la bocina te deja oír cualquiera por tus audífonos antes de sacarlo al aire.</p>
   </div>
 </div></section>
@@ -85,9 +85,43 @@
 <section class="banda"><div class="centro par">
   <div>
     <h2>Graba y corrige ahí mismo</h2>
-    <p class="suave">Graba una voz, quita la equivocación, suaviza el final y sube el volumen. Después arrástrala a una lista, o guárdala en WAV o MP3.</p>
+    <p class="suave">Graba una voz, quita la equivocación, suaviza el final y sube el volumen. Después arrástrala a una lista, o guárdala en WAV o MP3. Admite audios de hasta tres horas y trabaja en el disco, para no entretener lo que está al aire.</p>
   </div>
-  <div class="foto"><img loading="lazy" src="../tutorial/capturas/grabador.jpg" width="670" height="491" alt="Grabador con un trozo del audio seleccionado"></div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/grabador.jpg" width="670" height="484" alt="Grabador con un trozo del audio seleccionado"></div>
+</div></section>
+
+<section class="banda gris"><div class="centro par inverso">
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/multipista.jpg" width="670" height="484" alt="Multipista con tres pistas de audio"></div>
+  <div>
+    <h2>Monta tu cuña en tres pistas</h2>
+    <p class="suave">En la ficha Multipista pones la voz sobre la música, ajustas dónde entra cada audio y lo mezclas todo. El resultado pasa al Grabador y de ahí a tus listas.</p>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro par">
+  <div>
+    <h2>La ventana a tu manera</h2>
+    <p class="suave">Hay seis espacios de trabajo: los cinco reproductores a la vez, solo la playlist, o los cuatro manuales, cada uno con su propia lista. Cambias con Ctrl+F1 a Ctrl+F6.</p>
+    <p class="suave">Las listas que no usas se ocultan, y lo que prefieras queda guardado en tu perfil.</p>
+  </div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/solo1a4.jpg" width="1505" height="811" alt="Espacio con los reproductores 1 a 4, cada uno con su lista"></div>
+</div></section>
+
+<section class="banda gris"><div class="centro par inverso">
+  <div class="foto"><img loading="lazy" src="capturas/ecualizador.jpg" width="670" height="484" alt="Ficha Ecualizador, con bajas, medias, altas y eco para cada reproductor"></div>
+  <div>
+    <h2>Tu sonido, parejo</h2>
+    <p class="suave">Cada reproductor y las cuñas tienen su ecualizador y su eco. Y con «Normalizar al reproducir», los temas flojos suben al nivel de los demás sin tocar el archivo.</p>
+  </div>
+</div></section>
+
+<section class="banda"><div class="centro par">
+  <div>
+    <h2>Paquetes que llegan listos</h2>
+    <p class="suave">Con <a href="../produccion/">PalaRadio Producción</a>, otra persona prepara un paquete de audios en su computadora. PalaRadio Player lo carga en el Repro 5 antes de su hora y te avisa.</p>
+    <div class="acciones"><a class="boton linea" href="../produccion/">Ver PalaRadio Producción</a></div>
+  </div>
+  <div class="foto"><img loading="lazy" src="../tutorial/capturas/repro5_paquete.jpg" width="964" height="490" alt="Repro 5 con un paquete de ocho audios, entre filas moradas"></div>
 </div></section>
 
 <section class="banda gris" id="teclado"><div class="centro">
@@ -107,25 +141,27 @@
   <h2>Pensado para los imprevistos</h2>
   <div class="mas">
     <div><h3>Varias tarjetas de sonido</h3><p>Cada reproductor puede salir por una distinta, y tus audífonos por otra.</p></div>
-    <div><h3>Si se cae una tarjeta</h3><p>El tema se detiene en su punto y sigue cuando vuelve. También puedes pasarlo a otro reproductor.</p></div>
+    <div><h3>Si se cae una tarjeta</h3><p>El tema se detiene en su punto y sigue cuando vuelve. También puedes pasarlo a otro reproductor, o reiniciar solo esa tarjeta.</p></div>
     <div><h3>Si el programa se cierra</h3><p>Con Auto guardar activado, te ofrece recuperar las listas, la playlist y las cuñas.</p></div>
     <div><h3>Cinco puntos CUE</h3><p>Marca el coro o salta la introducción, y entra justo ahí con un botón.</p></div>
+    <div><h3>La voz, justo a tiempo</h3><p>Marca dónde empieza a cantar el artista y suelta tu voz sobre la onda: termina en ese punto.</p></div>
+    <div><h3>Mezclas a tu gusto</h3><p>En la onda eliges dónde baja un tema, cuánto tarda y cuándo entra el siguiente.</p></div>
     <div><h3>Noticias que llegan solas</h3><p>PalaRadio Player vigila una carpeta y agrega a la lista cada audio nuevo.</p></div>
     <div><h3>Lo más sonado</h3><p>Estadísticas por semana, mes o año, que puedes exportar a Excel.</p></div>
+    <div><h3>Todo sobre un tema</h3><p>Su carátula, sus metadatos, sus CUE y dónde está el archivo, con el clic derecho.</p></div>
   </div>
 </div></section>
 
 <section class="banda descarga" id="descargar"><div class="centro">
-  <h2>Descarga PalaRadio Player 1.1.0</h2>
-  <p>Es gratis y ocupa unos 4 MB. Está en español y en inglés: eliges el idioma al instalar. Elige el instalador de tu Windows.</p>
+  <h2>Descarga PalaRadio Player 1.2.0</h2>
+  <p>Es gratis y ocupa unos 5 MB. Está en español y en inglés: eliges el idioma al instalar. Elige el instalador de tu Windows.</p>
   <div class="versiones">
-    <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-instalador="Win11" href="#descargar">Descargar para Windows 11</a></div>
-    <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-instalador="Win10" href="#descargar">Descargar para Windows 10</a></div>
+    <div class="version"><h3>Windows 11</h3><ul><li>.NET Framework 4.8</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-producto="player" data-instalador="Win11" href="#descargar">Descargar para Windows 11</a></div>
+    <div class="version"><h3>Windows 10</h3><ul><li>.NET Framework 4</li><li>Pantalla de 1270 × 760 o más</li><li>Una salida de audio</li></ul><a class="boton" data-producto="player" data-instalador="Win10" href="#descargar">Descargar para Windows 10</a></div>
   </div>
   <p class="cuenta" id="cuenta" hidden></p>
   <p><strong>Edición gratuita, solo para uso personal y no comercial.</strong> No se puede vender ni usar para obtener ingresos.</p>
   <p>Esta es una versión de prueba y tiene una fecha límite de uso. Al llegar, el programa pedirá una actualización.</p>
-  <p>Antes se llamaba solo PalaRadio, y la versión 1.1.0 todavía aparece con ese nombre al instalarla y al abrirla.</p>
 </div></section>
 
 <section class="banda" id="ayuda"><div class="centro ayuda">
@@ -136,6 +172,7 @@
   </div>
   <div>
     <details open><summary>¿Qué hago si Windows muestra un aviso al instalar?</summary><p>Puede aparecer «Windows protegió su PC», porque es un programa nuevo y poco conocido. Comprueba que lo descargaste de esta página, pulsa «Más información» y luego «Ejecutar de todas formas».</p></details>
+    <details><summary>Ya tengo una versión anterior. ¿Cómo la actualizo?</summary><p>Cierra PalaRadio e instala la nueva encima, sin desinstalar la que tienes. Tus ajustes, perfiles y programas se conservan.</p></details>
     <details><summary>¿Cómo sé qué Windows tengo?</summary><p>Pulsa la tecla Windows + R, escribe winver y pulsa Entrar. El instalador también lo comprueba y te avisa si elegiste el equivocado.</p></details>
     <details><summary>¿Qué archivos de audio abre?</summary><p>MP3, MP2, MP1, WAV, WMA, OGG, M4A, M4R, MP4 y 3GP.</p></details>
     <details><summary>¿Necesito más de una tarjeta de sonido?</summary><p>No, con una funciona. Pero lo que escuches por el monitor saldrá mezclado con el aire. Con dos puedes preparar temas por los audífonos mientras transmites.</p></details>

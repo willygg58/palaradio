@@ -9,18 +9,21 @@ const INGLES = document.documentElement.lang === 'en';
 (async () => {
   const json = async url => { const r = await fetch(url); if (!r.ok) throw r.status; return r.json(); };
 
-  // Descargas: GitHub lleva la cuenta de cada archivo; se suman las de todas las versiones
+  // Descargas: GitHub lleva la cuenta de cada archivo; se suman las de todas las versiones del producto de la página.
+  // Cada producto tiene sus propias versiones en Releases y se reconoce por el nombre del instalador; hasta la 1.1.0, el del Player iba sin «Player»
+  const PRODUCTOS = { player: /^PalaRadio_(Player_)?\d.*\.exe$/, produccion: /^PalaRadio_Produccion_\d.*\.exe$/ };
   const descargas = async () => {
     const botones = document.querySelectorAll('[data-instalador]');
-    // Si GitHub no responde, los botones llevan a la página de la última versión
-    botones.forEach(b => b.href = `https://github.com/${REPO}/releases/latest`);
+    // Si GitHub no responde, los botones llevan a la página de las versiones
+    botones.forEach(b => b.href = `https://github.com/${REPO}/releases`);
     const versiones = (await json(`https://api.github.com/repos/${REPO}/releases?per_page=100`)).filter(v => !v.draft);
-    const ultima = versiones.find(v => !v.prerelease);
+    const suyos = v => v.assets.filter(a => PRODUCTOS[botones[0].dataset.producto].test(a.name));
+    const ultima = versiones.find(v => !v.prerelease && suyos(v).length);
     botones.forEach(b => {
-      const a = ultima && ultima.assets.find(x => x.name.includes(b.dataset.instalador) && x.name.endsWith('.exe'));
+      const a = ultima && suyos(ultima).find(x => x.name.includes(b.dataset.instalador));
       if (a) b.href = a.browser_download_url;
     });
-    return versiones.flatMap(v => v.assets).filter(a => a.name.endsWith('.exe')).reduce((n, a) => n + a.download_count, 0);
+    return versiones.flatMap(suyos).reduce((n, a) => n + a.download_count, 0);
   };
 
   // Visitas: hay que activar «Allow adding visitor counts on your website» en GoatCounter
